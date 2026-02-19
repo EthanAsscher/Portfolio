@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ethan Trades — Market Research & Trading Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #080b0f;
+      --bg2:       #0d1117;
+      --bg3:       #111820;
+      --border:    rgba(255,255,255,0.07);
+      --border2:   rgba(255,255,255,0.13);
+      --text:      #c8cdd6;
+      --text-dim:  #5a6272;
+      --text-bright: #e8ecf2;
+      --accent:    #c9a84c;
+      --accent2:   #8b6b2e;
+      --green:     #3ddc97;
+      --red:       #e05c5c;
+      --mono:      'IBM Plex Mono', monospace;
+      --serif:     'Cormorant Garamond', Georgia, serif;
+      --sans:      'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE OVERLAY ──────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ─── TOP TICKER BAR ─────────────────────────── */
+    .ticker-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 28px;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      z-index: 1000;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .ticker-label {
+      padding: 0 14px;
+      color: var(--accent);
+      font-weight: 500;
+      white-space: nowrap;
+      border-right: 1px solid var(--border);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      background: var(--bg2);
+      z-index: 2;
+      letter-spacing: 0.08em;
+    }
+
+    .ticker-scroll {
+      display: flex;
+      gap: 0;
+      animation: ticker 40s linear infinite;
+      white-space: nowrap;
+    }
+
+    .ticker-item {
+      padding: 0 24px;
+      color: var(--text-dim);
+      border-right: 1px solid var(--border);
+      height: 28px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ticker-item .sym { color: var(--text-bright); font-weight: 500; }
+    .ticker-item .up  { color: var(--green); }
+    .ticker-item .dn  { color: var(--red); }
+
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── MAIN NAV ───────────────────────────────── */
+    .main-nav {
+      position: fixed;
+      top: 28px; left: 0; right: 0;
+      height: 56px;
+      background: rgba(8, 11, 15, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      z-index: 999;
+    }
+
+    .nav-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      text-decoration: none;
+    }
+
+    .nav-brand-name {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-bright);
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+
+    .nav-brand-sub {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 6px 14px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+      position: relative;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-bright);
+      border-color: var(--border2);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .nav-links a.active {
+      color: var(--accent);
+      border-color: var(--accent2);
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    /* ─── PAGE WRAPPER ───────────────────────────── */
+    .page-wrapper {
+      padding-top: 84px; /* ticker + nav */
+      min-height: 100vh;
+    }
+
+    /* ─── PAGE HEADER ────────────────────────────── */
+    .page-header {
+      border-bottom: 1px solid var(--border);
+      padding: 48px 64px 36px;
+      position: relative;
+    }
+
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(135deg, rgba(201,168,76,0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .page-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-tag::before {
+      content: '';
+      width: 20px; height: 1px;
+      background: var(--accent);
+    }
+
+    .page-title {
+      font-family: var(--serif);
+      font-size: 42px;
+      font-weight: 300;
+      color: var(--text-bright);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    .page-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .page-desc {
+      margin-top: 14px;
+      max-width: 580px;
+      color: var(--text-dim);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* ─── SUBNAV ─────────────────────────────────── */
+    .subnav {
+      position: sticky;
+      top: 84px;
+      background: rgba(8, 11, 15, 0.97);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      z-index: 990;
+      display: flex;
+      align-items: center;
+      padding: 0 64px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .subnav::-webkit-scrollbar { display: none; }
+
+    .subnav-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 14px 18px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .subnav-link:hover { color: var(--text-bright); }
+    .subnav-link.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .subnav-link .num {
+      color: var(--text-dim);
+      font-size: 9px;
+      opacity: 0.5;
+    }
+
+    .subnav-divider {
+      width: 1px;
+      height: 16px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    /* ─── CONTENT AREA ───────────────────────────── */
+    .content {
+      padding: 56px 64px;
+      max-width: 1200px;
+    }
+
+    /* ─── SECTION BLOCK ──────────────────────────── */
+    .section-block {
+      margin-bottom: 72px;
+      scroll-margin-top: 130px;
+    }
+
+    .section-block h2 {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--text-bright);
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-block .section-rule {
+      width: 40px; height: 1px;
+      background: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .section-block p {
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.85;
+      max-width: 720px;
+      margin-bottom: 16px;
+    }
+
+    /* ─── STAT GRID ──────────────────────────────── */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 32px;
+    }
+
+    .stat-card {
+      background: var(--bg2);
+      padding: 24px 22px;
+      transition: background 0.2s;
+    }
+
+    .stat-card:hover { background: var(--bg3); }
+
+    .stat-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+    }
+
+    .stat-value {
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: 300;
+      color: var(--text-bright);
+      line-height: 1;
+    }
+
+    .stat-value.green { color: var(--green); }
+    .stat-value.gold  { color: var(--accent); }
+    .stat-value.red   { color: var(--red); }
+
+    .stat-sub {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      margin-top: 6px;
+    }
+
+    /* ─── TABLE ──────────────────────────────────── */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      margin-top: 28px;
+    }
+
+    .data-table th {
+      text-align: left;
+      padding: 10px 16px;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      border-bottom: 1px solid var(--border2);
+      font-weight: 400;
+    }
+
+    .data-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      transition: background 0.15s;
+    }
+
+    .data-table tr:hover td { background: var(--bg3); }
+
+    .data-table td.green { color: var(--green); }
+    .data-table td.red   { color: var(--red); }
+    .data-table td.gold  { color: var(--accent); }
+
+    /* ─── HOME PAGE ──────────────────────────────── */
+    .hero {
+      min-height: calc(100vh - 84px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+    }
+
+    .hero-left {
+      padding: 80px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 32px; height: 1px;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(44px, 5vw, 72px);
+      font-weight: 300;
+      color: var(--text-bright);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+      display: block;
+    }
+
+    .hero-body {
+      font-size: 13.5px;
+      color: var(--text-dim);
+      line-height: 1.8;
+      max-width: 440px;
+      margin-bottom: 48px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 500;
+    }
+
+    .btn-primary:hover { background: #d4b060; }
+
+    .btn-outline {
+      border: 1px solid var(--border2);
+      color: var(--text);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent2);
+      color: var(--accent);
+    }
+
+    .hero-right {
+      padding: 80px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .hero-metric {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero-metric:first-child { border-top: 1px solid var(--border); }
+
+    .hero-metric-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .hero-metric-value {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--text-bright);
+    }
+
+    .hero-metric-value.green { color: var(--green); }
+    .hero-metric-value.gold  { color: var(--accent); }
+
+    /* ─── MINI EQUITY CHART ───────────────────────── */
+    .mini-chart {
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mini-chart-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 14px;
+    }
+
+    canvas#heroChart { width: 100%; height: 120px; }
+
+    /* ─── FOOTER ─────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+      margin-top: auto;
+    }
+
+    footer a {
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    footer a:hover { color: var(--accent); }
+
+    /* ─── PAGE TRANSITIONS ───────────────────────── */
+    .page { display: none; animation: fadeIn 0.3s ease; }
+    .page.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── PLACEHOLDER CONTENT ────────────────────── */
+    .coming-soon {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 80px 64px;
+      gap: 16px;
+    }
+
+    .coming-soon-badge {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent2);
+      padding: 4px 10px;
+    }
+
+    .coming-soon h2 {
+      font-family: var(--serif);
+      font-size: 36px;
+      font-weight: 300;
+      color: var(--text-bright);
+    }
+
+    .coming-soon p {
+      color: var(--text-dim);
+      font-size: 13px;
+      max-width: 480px;
+      line-height: 1.8;
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────── */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left, .content, footer { padding-left: 24px; padding-right: 24px; }
+      .page-header { padding: 36px 24px 24px; }
+      .subnav { padding: 0 24px; }
+      .main-nav { padding: 0 20px; }
+      .nav-links { gap: 0; }
+      .nav-links a { padding: 6px 10px; font-size: 9.5px; }
+    }
+
+    /* ─── SCROLLBAR ──────────────────────────────── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border2); }
+
+  </style>
+</head>
+<body>
+
+<!-- TICKER BAR -->
+<div class="ticker-bar">
+  <span class="ticker-label">POSITIONS</span>
+  <div style="overflow:hidden; flex:1;">
+    <div class="ticker-scroll" id="ticker"></div>
+  </div>
+</div>
+
+<!-- MAIN NAV -->
+<nav class="main-nav">
+  <a href="#" class="nav-brand" onclick="showPage('home')">
+    <span class="nav-brand-name">Ethan Trades</span>
+    <span class="nav-brand-sub">Market Research Portfolio</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')" data-page="home">Home</a></li>
+    <li><a href="#" onclick="showPage('about')" data-page="about">About</a></li>
+    <li><a href="#" onclick="showPage('framework')" data-page="framework">Trading Framework</a></li>
+    <li><a href="#" onclick="showPage('performance')" data-page="performance">2025</a></li>
+    <li><a href="#" onclick="showPage('perf2026')" data-page="perf2026">2026 YTD</a></li>
+    <li><a href="#" onclick="showPage('perf2024')" data-page="perf2024">2024</a></li>
+    <li><a href="#" onclick="showPage('perftotal')" data-page="perftotal">Total Return</a></li>
+    <li><a href="#" onclick="showPage('studies')" data-page="studies">Market Studies</a></li>
+    <li><a href="#" onclick="showPage('investments')" data-page="investments">Investments</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrapper">
+
+  <!-- ════════════════ HOME PAGE ════════════════ -->
+  <div id="page-home" class="page active">
+    <div class="hero">
+      <div class="hero-left">
+        <div class="hero-eyebrow">Independent Research Portfolio</div>
+        <h1 class="hero-title">
+          Market Research
+          <em>&amp; Trading Analytics</em>
+        </h1>
+        <p class="hero-body">
+          A documented study in breakout momentum trading, speculative market cycles, and systematic risk management. Built over two and a half years of live market participation.
+        </p>
+        <div class="hero-cta">
+          <a href="#" class="btn btn-primary" onclick="showPage('performance')">View Performance →</a>
+          <a href="#" class="btn btn-outline" onclick="showPage('framework')">Trading Framework</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-metric">
+          <span class="hero-metric-label">Capital Growth</span>
+          <span class="hero-metric-value green">+286%</span>
+        </div>
+        <div class="hero-metric">
+          <span class="hero-metric-label">Period</span>
+          <span class="hero-metric-value">2.5 Yrs</span>
+        </div>
+        <div class="hero-metric">
+          <span class="hero-metric-label">Strategy</span>
+          <span class="hero-metric-value gold">Breakout Momentum</span>
+        </div>
+        <div class="hero-metric">
+          <span class="hero-metric-label">Leverage Used</span>
+          <span class="hero-metric-value">None</span>
+        </div>
+        <div class="hero-metric">
+          <span class="hero-metric-label">Risk Per Trade</span>
+          <span class="hero-metric-value">1 – 2.5%</span>
+        </div>
+        <div class="mini-chart">
+          <div class="mini-chart-label">Equity Curve — Illustrative</div>
+          <canvas id="heroChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer inside home -->
+    <footer>
+      <span>Ethan Trades — Independent Market Research</span>
+      <span>For informational purposes only. Not financial advice.</span>
+    </footer>
+  </div>
+
+  <!-- ════════════════ ABOUT PAGE ════════════════ -->
+  <div id="page-about" class="page">
+    <div class="page-header">
+      <div class="page-tag">Profile</div>
+      <h1 class="page-title">About <em>Me</em></h1>
+      <p class="page-desc">Finance & marketing graduate. Independent swing trader. Student of speculative market history.</p>
+    </div>
+
+    <nav class="subnav">
+      <a href="#about-intro" class="subnav-link active"><span class="num">01</span> Introduction</a>
+      <div class="subnav-divider"></div>
+      <a href="#about-academic" class="subnav-link"><span class="num">02</span> Academic</a>
+      <div class="subnav-divider"></div>
+      <a href="#about-experience" class="subnav-link"><span class="num">03</span> Experience</a>
+      <div class="subnav-divider"></div>
+      <a href="#about-lessons" class="subnav-link"><span class="num">04</span> Early Lessons</a>
+    </nav>
+
+    <div class="content">
+      <div class="section-block" id="about-intro">
+        <h2>Introduction</h2>
+        <div class="section-rule"></div>
+        <p>This portfolio documents an independent, self-directed study in speculative momentum trading — built from the ground up with real capital, systematic rules, and a deep interest in historical market behaviour.</p>
+        <p>My approach draws heavily from the frameworks of Jesse Livermore, Nicolas Darvas, and contemporary momentum traders. Every trade is governed by a defined process: tight risk control, liquidity awareness, and an understanding of when not to trade.</p>
+      </div>
+
+      <div class="section-block" id="about-academic">
+        <h2>Academic Background</h2>
+        <div class="section-rule"></div>
+        <p>Bachelor of Business — Finance & Marketing. This site serves as a practical extension of that foundation, demonstrating applied skills across data analysis, Excel-based performance analytics, structured research, and written communication.</p>
+      </div>
+
+      <div class="section-block" id="about-experience">
+        <h2>Experience</h2>
+        <div class="section-rule"></div>
+        <p>Outside of academic study, my formative experience has been entirely self-directed: two and a half years of live swing trading, extensive study of historical speculative cycles, and systematic documentation of process and performance.</p>
+      </div>
+
+      <div class="section-block" id="about-lessons">
+        <h2>Early Lessons — The Evolution of Process</h2>
+        <div class="section-rule"></div>
+        <p>The earliest phase of my trading was characterised by the mistakes common to most retail participants: overtrading, weak risk control, emotional entries, and chasing momentum without defined rules. These experiences were formative.</p>
+        <p>The transition to a structured breakout framework — with defined stops, position sizing, and a systematic sell process — emerged directly from those failures. That evolution is documented throughout this portfolio.</p>
+      </div>
+    </div>
+
+    <footer>
+      <span>Ethan Trades</span>
+      <span>Not financial advice.</span>
+    </footer>
+  </div>
+
+  <!-- ════════════════ TRADING FRAMEWORK ════════════════ -->
+  <div id="page-framework" class="page">
+    <div class="page-header">
+      <div class="page-tag">Strategy</div>
+      <h1 class="page-title">Trading <em>Framework</em></h1>
+      <p class="page-desc">A systematic breakout momentum approach built around tight risk, liquidity discipline, and structured exit logic.</p>
+    </div>
+
+    <nav class="subnav">
+      <a href="#fw-philosophy" class="subnav-link active"><span class="num">01</span> Philosophy</a>
+      <div class="subnav-divider"></div>
+      <a href="#fw-risk" class="subnav-link"><span class="num">02</span> Risk Management</a>
+      <div class="subnav-divider"></div>
+      <a href="#fw-technical" class="subnav-link"><span class="num">03</span> Technical</a>
+      <div class="subnav-divider"></div>
+      <a href="#fw-fundamental" class="subnav-link"><span class="num">04</span> Fundamental</a>
+      <div class="subnav-divider"></div>
+      <a href="#fw-scanning" class="subnav-link"><span class="num">05</span> Scanning</a>
+      <div class="subnav-divider"></div>
+      <a href="#fw-longshort" class="subnav-link"><span class="num">06</span> Long vs Short</a>
+      <div class="subnav-divider"></div>
+      <a href="#fw-scaling" class="subnav-link"><span class="num">07</span> Scaling</a>
+      <div class="subnav-divider"></div>
+      <a href="#fw-sell" class="subnav-link"><span class="num">08</span> Sell Process</a>
+    </nav>
+
+    <div class="content">
+      <div class="section-block" id="fw-philosophy">
+        <h2>Philosophy</h2>
+        <div class="section-rule"></div>
+        <p>The core thesis is simple: stocks that are moving with strong momentum, on expanding volume, in leading sectors, tend to continue. The strategy is not predictive — it is reactive. We follow confirmed strength, not anticipated strength.</p>
+        <p>Entry occurs only when the stock has proven itself. Tight stops ensure that when we are wrong, losses are small. When we are right, we let the market take us out via trailing logic rather than arbitrary targets.</p>
+      </div>
+
+      <div class="section-block" id="fw-risk">
+        <h2>Risk Management</h2>
+        <div class="section-rule"></div>
+        <p>Risk management is the foundation. Everything else is secondary. A strategy with poor risk control will eventually destroy capital regardless of its win rate.</p>
+
+        <div class="stat-grid" style="margin-top:28px;">
+          <div class="stat-card">
+            <div class="stat-label">Risk per Trade</div>
+            <div class="stat-value gold">1 – 2.5%</div>
+            <div class="stat-sub">of account equity</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Stop Type</div>
+            <div class="stat-value" style="font-size:16px;">Hard Stop</div>
+            <div class="stat-sub">defined at entry</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Leverage</div>
+            <div class="stat-value">None</div>
+            <div class="stat-sub">never used</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Biotech / Micro</div>
+            <div class="stat-value red">Avoided</div>
+            <div class="stat-sub">binary risk</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block" id="fw-technical">
+        <h2>Technical Approach</h2>
+        <div class="section-rule"></div>
+        <p>Entries are triggered on breakouts from well-formed bases: tight consolidations, declining volatility, volume contraction followed by expansion. The setup must demonstrate momentum confirmation — not just a break of a line on a chart.</p>
+        <p>Key technical signals include: volume on breakout, sector leadership context, relative strength versus the broader market, and price structure (higher highs, higher lows on the base).</p>
+      </div>
+
+      <div class="section-block" id="fw-fundamental">
+        <h2>Fundamental / Macro Layer</h2>
+        <div class="section-rule"></div>
+        <p>Pure technical setups without fundamental context are lower probability. Sector leadership analysis determines where institutional money is flowing. The strongest breakouts occur in stocks within the strongest sectors in a risk-on environment.</p>
+        <p>Macro context — market breadth, index trend, sector rotation — governs overall exposure and aggressiveness. In weak markets, position sizes are reduced and setups are held to a higher standard.</p>
+      </div>
+
+      <div class="section-block" id="fw-scanning">
+        <h2>Scanning Process</h2>
+        <div class="section-rule"></div>
+        <p>The watchlist is built by filtering for: minimum average daily volume (liquidity), price range, relative strength ranking, and sector alignment. Stocks meeting criteria are reviewed manually for base quality and catalyst context.</p>
+        <p>The goal is a manageable watchlist of high-conviction setups, not a broad spray of marginal ideas. Quality over quantity is enforced at the scanning stage.</p>
+      </div>
+
+      <div class="section-block" id="fw-longshort">
+        <h2>Long vs Short</h2>
+        <div class="section-rule"></div>
+        <p>The long side is the primary edge. Breakouts from bases in uptrends are the core setup. Short selling is applied selectively — primarily in confirmed downtrends with clear resistance overhead and sector weakness providing context.</p>
+        <p>Short exits require tighter management. Stocks can recover sharply on news or short squeezes, making trailing stop discipline on the short side more critical than on longs.</p>
+      </div>
+
+      <div class="section-block" id="fw-scaling">
+        <h2>Scaling & Liquidity Awareness</h2>
+        <div class="section-rule"></div>
+        <p>Every position is sized with scalability in mind. Small-cap and illiquid stocks are avoided not only for their binary risk profile, but because they represent a structural limitation on future capital deployment.</p>
+        <p>The strategy is designed to function with significantly larger capital. Avoiding micro-caps and stocks with insufficient daily volume ensures that performance reflects repeatable edge, not the luck of thin liquidity.</p>
+      </div>
+
+      <div class="section-block" id="fw-sell">
+        <h2>Sell Process</h2>
+        <div class="section-rule"></div>
+        <p>Exits are governed by trailing logic rather than price targets. The primary exit mechanism is a trailing stop beneath the 10-day moving average — allowing winners room to develop while protecting capital once momentum begins to fade.</p>
+        <p>The stop is tightened when: the stock is extended from its base, the sector is rotating out of favour, or broader market conditions deteriorate. Partial profit taking on extended moves is used to reduce risk while maintaining exposure to ongoing trends.</p>
+      </div>
+    </div>
+
+    <footer>
+      <span>Ethan Trades</span>
+      <span>Not financial advice.</span>
+    </footer>
+  </div>
+
+  <!-- ════════════════ PERFORMANCE ════════════════ -->
+  <div id="page-performance" class="page">
+    <div class="page-header">
+      <div class="page-tag">Analytics — Full Year</div>
+      <h1 class="page-title">2025 <em>Performance</em></h1>
+      <p class="page-desc">Full year results from IBKR account statement. Starting capital: $10,446. Jan–Nov 2025.</p>
+    </div>
+
+    <nav class="subnav">
+      <a href="#perf-equity" class="subnav-link active"><span class="num">01</span> Equity Curve</a>
+      <div class="subnav-divider"></div>
+      <a href="#perf-stats" class="subnav-link"><span class="num">02</span> Key Statistics</a>
+      <div class="subnav-divider"></div>
+      <a href="#perf-monthly" class="subnav-link"><span class="num">03</span> Monthly Returns</a>
+      <div class="subnav-divider"></div>
+      <a href="#perf-symbols" class="subnav-link"><span class="num">04</span> By Symbol</a>
+      <div class="subnav-divider"></div>
+      <a href="#perf-trades" class="subnav-link"><span class="num">05</span> Trade Log</a>
+    </nav>
+
+    <div class="content">
+      <!-- EQUITY CURVE -->
+      <div class="section-block" id="perf-equity">
+        <h2>Cumulative P&amp;L — 2025</h2>
+        <div class="section-rule"></div>
+        <p>Month-by-month realised P&amp;L accumulation. Based on $10,446 starting capital. Peaks at +86.4% in October before pulling back to close at +79.3%.</p>
+        <div style="margin-top:24px;position:relative;">
+          <canvas id="equityChart" style="width:100%;height:260px;display:block;"></canvas>
+        </div>
+      </div>
+
+      <!-- KEY STATS -->
+      <div class="section-block" id="perf-stats">
+        <h2>Key Statistics — 2025</h2>
+        <div class="section-rule"></div>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-label">Annual Return</div>
+            <div class="stat-value green">+79.3%</div>
+            <div class="stat-sub">+$8,289 on $10,446 base</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Win Rate</div>
+            <div class="stat-value gold">40.6%</div>
+            <div class="stat-sub">80W / 117L of 197 trades</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Avg Winner</div>
+            <div class="stat-value green">+$268 <span style="font-size:13px;color:#3ddc97;">/ +2.57%</span></div>
+            <div class="stat-sub">per winning trade vs account</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Avg Loser</div>
+            <div class="stat-value red">−$113 <span style="font-size:13px;color:#e05c5c;">/ −1.08%</span></div>
+            <div class="stat-sub">per losing trade vs account</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Profit Factor</div>
+            <div class="stat-value gold">1.63</div>
+            <div class="stat-sub">gross win / gross loss</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Reward : Risk</div>
+            <div class="stat-value">2.38×</div>
+            <div class="stat-sub">avg winner / avg loser</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Best Trade</div>
+            <div class="stat-value green">+$2,304 <span style="font-size:12px;">/ +13.0%</span></div>
+            <div class="stat-sub">RR — Oct 18</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Worst Trade</div>
+            <div class="stat-value red">−$401 <span style="font-size:12px;">/ −2.2%</span></div>
+            <div class="stat-sub">EAT — Oct 10</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Commissions</div>
+            <div class="stat-value">−$477 <span style="font-size:12px;">/ −4.6%</span></div>
+            <div class="stat-sub">of gross profit ($21,476)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Peak Return</div>
+            <div class="stat-value green">+86.4%</div>
+            <div class="stat-sub">end of October 2025</div>
+          </div>
+          <div class="stat-card" id="best-trade-pct-card">
+            <div class="stat-label">Best Trade by % Acct</div>
+            <div class="stat-value green" id="best-trade-pct-val">+16.0%</div>
+            <div class="stat-sub" id="best-trade-pct-sub">OKLO — Jun 24</div>
+          </div>
+        </div>
+
+        <div style="margin-top:24px;padding:20px 24px;background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--accent);">
+          <p style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.05em;line-height:1.9;">
+            <span style="color:var(--accent);">// 2025 IN REVIEW —</span> +79.3% on starting capital. Win rate improved to 40.6%, profit factor crossed above 1.0 at 1.63, and commissions fell from $1,896 to $477 — a 75% reduction, reflecting better trade selection and less overtrading. Three names (OKLO +25.8%, RR +21.0%, OPEN +17.6%) accounted for the bulk of gross profit — consistent with how momentum strategies should work.
+          </p>
+        </div>
+      </div>
+
+      <!-- MONTHLY -->
+      <div class="section-block" id="perf-monthly">
+        <h2>Monthly Returns — 2025</h2>
+        <div class="section-rule"></div>
+        <p>Realised P&amp;L by month as both dollar and percentage of starting capital. Jun (+25.9%) and Aug (+12.7%) were the standout months.</p>
+        <div style="margin-top:20px;">
+          <canvas id="monthlyChart" style="width:100%;height:200px;display:block;"></canvas>
+        </div>
+        <div style="margin-top:14px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;">
+          <div class="month-cell positive sml"><span class="mc-label">Jan</span><span class="mc-val">+$233</span><span class="mc-pct">+2.2%</span></div>
+          <div class="month-cell positive med"><span class="mc-label">Feb</span><span class="mc-val">+$1,207</span><span class="mc-pct">+11.3%</span></div>
+          <div class="month-cell negative sml"><span class="mc-label">Mar</span><span class="mc-val">−$586</span><span class="mc-pct">−4.9%</span></div>
+          <div class="month-cell positive sml"><span class="mc-label">Apr</span><span class="mc-val">+$307</span><span class="mc-pct">+2.7%</span></div>
+          <div class="month-cell positive sml"><span class="mc-label">May</span><span class="mc-val">+$459</span><span class="mc-pct">+4.0%</span></div>
+          <div class="month-cell positive strong"><span class="mc-label">Jun</span><span class="mc-val">+$3,129</span><span class="mc-pct">+25.9%</span></div>
+          <div class="month-cell positive med"><span class="mc-label">Jul</span><span class="mc-val">+$1,354</span><span class="mc-pct">+8.9%</span></div>
+          <div class="month-cell positive strong"><span class="mc-label">Aug</span><span class="mc-val">+$2,105</span><span class="mc-pct">+12.7%</span></div>
+          <div class="month-cell negative sml"><span class="mc-label">Sep</span><span class="mc-val">−$125</span><span class="mc-pct">−0.7%</span></div>
+          <div class="month-cell positive sml"><span class="mc-label">Oct</span><span class="mc-val">+$942</span><span class="mc-pct">+5.1%</span></div>
+          <div class="month-cell negative sml"><span class="mc-label">Nov</span><span class="mc-val">−$736</span><span class="mc-pct">−3.8%</span></div>
+          <div class="month-cell neutral"><span class="mc-label">Dec</span><span class="mc-val">—</span><span class="mc-pct">—</span></div>
+        </div>
+      </div>
+
+      <!-- BY SYMBOL -->
+      <div class="section-block" id="perf-symbols">
+        <h2>Performance by Symbol — 2025</h2>
+        <div class="section-rule"></div>
+        <p>Cumulative P&amp;L per ticker shown as dollars and as % of starting capital. Three names drove the bulk of the year's profit.</p>
+        <div style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+          <div>
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--green);margin-bottom:12px;">▲ Top Contributors</div>
+            <table class="data-table">
+              <thead><tr><th>Symbol</th><th style="text-align:right;">P&amp;L</th><th style="text-align:right;">% of Capital</th></tr></thead>
+              <tbody>
+                <tr><td class="gold">OKLO</td><td style="text-align:right;" class="green">+$2,690</td><td style="text-align:right;" class="green">+25.8%</td></tr>
+                <tr><td class="gold">RR</td><td style="text-align:right;" class="green">+$2,194</td><td style="text-align:right;" class="green">+21.0%</td></tr>
+                <tr><td class="gold">OPEN</td><td style="text-align:right;" class="green">+$1,843</td><td style="text-align:right;" class="green">+17.6%</td></tr>
+                <tr><td class="gold">QUBT</td><td style="text-align:right;" class="green">+$820</td><td style="text-align:right;" class="green">+7.9%</td></tr>
+                <tr><td class="gold">CVNA</td><td style="text-align:right;" class="green">+$801</td><td style="text-align:right;" class="green">+7.7%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--red);margin-bottom:12px;">▼ Worst Detractors</div>
+            <table class="data-table">
+              <thead><tr><th>Symbol</th><th style="text-align:right;">P&amp;L</th><th style="text-align:right;">% of Capital</th></tr></thead>
+              <tbody>
+                <tr><td>TSLA</td><td style="text-align:right;" class="red">−$786</td><td style="text-align:right;" class="red">−7.5%</td></tr>
+                <tr><td>QS</td><td style="text-align:right;" class="red">−$701</td><td style="text-align:right;" class="red">−6.7%</td></tr>
+                <tr><td>CAT</td><td style="text-align:right;" class="red">−$465</td><td style="text-align:right;" class="red">−4.5%</td></tr>
+                <tr><td>EAT</td><td style="text-align:right;" class="red">−$457</td><td style="text-align:right;" class="red">−4.4%</td></tr>
+                <tr><td>CRWV</td><td style="text-align:right;" class="red">−$363</td><td style="text-align:right;" class="red">−3.5%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRADE LOG -->
+      <div class="section-block" id="perf-trades">
+        <h2>Full Trade Log — 2025</h2>
+        <div class="section-rule"></div>
+        <p>All 197 closed trades. <em>% Acct</em> = P&L as % of account equity at close. Click column headers to sort.</p>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;margin-bottom:14px;">
+          <button onclick="filter2025('all')" id="btn25-all" class="filter-btn active-btn">All (197)</button>
+          <button onclick="filter2025('win')" id="btn25-win" class="filter-btn">Winners (80)</button>
+          <button onclick="filter2025('loss')" id="btn25-loss" class="filter-btn">Losers (117)</button>
+        </div>
+        <div style="max-height:500px;overflow-y:auto;border:1px solid var(--border);">
+          <table class="data-table" style="font-size:12px;">
+            <thead style="position:sticky;top:0;background:var(--bg3);z-index:10;">
+              <tr>
+                <th class="sortable-th" onclick="sort2025('date')">Date <span class="sort-arrow" id="s25-date">↕</span></th>
+                <th class="sortable-th" onclick="sort2025('sym')">Symbol <span class="sort-arrow" id="s25-sym">↕</span></th>
+                <th class="sortable-th" onclick="sort2025('side')">Side <span class="sort-arrow" id="s25-side">↕</span></th>
+                <th class="sortable-th" style="text-align:right;" onclick="sort2025('pnl')">P&amp;L (USD) <span class="sort-arrow" id="s25-pnl">↕</span></th>
+                <th class="sortable-th" style="text-align:right;" onclick="sort2025('pct')">% Acct <span class="sort-arrow" id="s25-pct">↕</span></th>
+              </tr>
+            </thead>
+            <tbody id="tradeBody2025"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <footer>
+      <span>Ethan Trades</span>
+      <span>Not financial advice.</span>
+    </footer>
+  </div>
+
+  <style>
+    .month-cell {
+      padding: 12px 6px; border: 1px solid var(--border); border-radius: 3px;
+      text-align: center; display: flex; flex-direction: column; gap: 3px;
+    }
+    .month-cell.positive        { background: rgba(61,220,151,0.07);  border-color: rgba(61,220,151,0.2); }
+    .month-cell.positive.med    { background: rgba(61,220,151,0.13);  border-color: rgba(61,220,151,0.35); }
+    .month-cell.positive.strong { background: rgba(61,220,151,0.22);  border-color: rgba(61,220,151,0.55); }
+    .month-cell.negative        { background: rgba(224,92,92,0.07);   border-color: rgba(224,92,92,0.2); }
+    .month-cell.neutral         { background: var(--bg2); }
+    .mc-label { font-family: var(--mono); font-size: 9px; color: var(--text-dim); letter-spacing: 0.06em; text-transform: uppercase; }
+    .mc-val   { font-family: var(--mono); font-size: 11px; color: var(--text-bright); font-weight: 500; }
+    .mc-pct   { font-family: var(--mono); font-size: 10px; }
+    .month-cell.positive .mc-pct, .month-cell.positive.med .mc-pct, .month-cell.positive.strong .mc-pct { color: var(--green); }
+    .month-cell.negative .mc-pct { color: var(--red); }
+    .month-cell.neutral  .mc-pct { color: var(--text-dim); }
+
+    .sortable-th {
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.15s;
+    }
+    .sortable-th:hover { color: var(--accent); }
+    .sort-arrow { font-size: 9px; color: var(--text-dim); margin-left: 3px; }
+    .sort-arrow.active { color: var(--accent); }
+
+    @keyframes dots { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .loading-dots { animation: dots 1.2s ease-in-out infinite; }
+
+    .yr-btn {
+      padding: 7px 18px; background: var(--bg2); border: 1px solid var(--border2);
+      color: var(--text-dim); cursor: pointer; font-family: var(--mono);
+      font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.15s;
+    }
+    .yr-active  { color: var(--accent) !important; border-color: var(--accent) !important; background: rgba(201,168,76,0.08) !important; }
+    .yr-coming  { opacity: 0.35; cursor: not-allowed; }
+    .filter-btn {
+      padding: 5px 14px; background: var(--bg2); border: 1px solid var(--border2);
+      color: var(--text-dim); cursor: pointer; font-family: var(--mono);
+      font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.15s;
+    }
+    .filter-btn:hover { color: var(--text-bright); border-color: var(--accent); }
+    .active-btn { color: var(--accent) !important; border-color: var(--accent) !important; background: rgba(201,168,76,0.08) !important; }
+  </style>
+
+  <script>
+    /* ─── DATA ───────────────────────────────────── */
+    const MONTHLY_PNL  = [232.83,1206.71,-585.95,306.88,459.11,3129.33,1354.2,2104.53,-124.82,941.77,-735.58,0];
+    const MONTHLY_PCT  = [2.2,11.3,-4.9,2.7,4.0,25.9,8.9,12.7,-0.7,5.1,-3.8,0];
+    const CUMULATIVE   = [232.83,1439.54,853.59,1160.47,1619.58,4748.91,6103.11,8207.64,8082.82,9024.59,8289.01,8289.01];
+    const CUM_PCT      = [2.2,13.8,8.2,11.1,15.5,45.5,58.4,78.6,77.4,86.4,79.3,79.3];
+    const MONTH_LABELS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+    // 2026 YTD closed trades (from IBKR statement Jan 1 – Feb 19 2026)
+    // tradePct = return on position cost basis
+    const TRADES_2026 = [
+      {sym:"AA",   date:"Jan 16", side:"Long",  pnl:356.99, pct:1.95, tradePct:12.58},
+      {sym:"AA",   date:"Jan 21", side:"Long",  pnl:273.49, pct:1.49, tradePct:9.65},
+      {sym:"HOOD", date:"Jan 21", side:"Short", pnl:172.25, pct:0.94, tradePct:6.16},
+      {sym:"HOOD", date:"Jan 28", side:"Short", pnl:167.25, pct:0.91, tradePct:5.98},
+      {sym:"RDDT", date:"Jan 16", side:"Long",  pnl:-49.58, pct:-0.27, tradePct:-1.57},
+      {sym:"SLV",  date:"Jan 27", side:"Short", pnl:-251.02,pct:-1.37, tradePct:-2.52},
+      {sym:"KRMN", date:"Jan 31", side:"Long",  pnl:-319.91,pct:-1.74, tradePct:-4.32},
+      {sym:"CIEN", date:"Feb 06", side:"Long",  pnl:-187.60,pct:-1.02, tradePct:-3.77},
+      {sym:"ELVA", date:"Feb 04", side:"Long",  pnl:-412.34,pct:-2.25, tradePct:-6.06},
+      {sym:"MU",   date:"Feb 05", side:"Long",  pnl:239.66, pct:1.31, tradePct:4.13},
+      {sym:"SNDK", date:"Jan 28", side:"Long",  pnl:3351.32,pct:18.28, tradePct:98.0},
+      {sym:"TER",  date:"Jan 28", side:"Long",  pnl:306.09, pct:1.67, tradePct:14.72},
+      {sym:"UCTT", date:"Feb 19", side:"Long",  pnl:469.98, pct:2.56, tradePct:12.07},
+      {sym:"ASML", date:"Feb 18", side:"Long",  pnl:-121.88,pct:-0.66, tradePct:-1.73},
+    ];
+
+    const TRADES = [{"sym":"ALAB","date":"Jan 03","side":"Long","pnl":293.17,"pct":2.81,"tradePct":null},{"sym":"CRK","date":"Jan 03","side":"Long","pnl":-18.79,"pct":-0.17,"tradePct":null},{"sym":"AR","date":"Jan 07","side":"Long","pnl":-6.24,"pct":-0.06,"tradePct":null},{"sym":"ALAB","date":"Jan 08","side":"Long","pnl":-224.4,"pct":-2.09,"tradePct":null},{"sym":"TAN","date":"Jan 08","side":"Short","pnl":-96.72,"pct":-0.92,"tradePct":null},{"sym":"NRDY","date":"Jan 09","side":"Long","pnl":-95.32,"pct":-0.92,"tradePct":null},{"sym":"RBLX","date":"Jan 14","side":"Long","pnl":-15.76,"pct":-0.15,"tradePct":null},{"sym":"CAT","date":"Jan 14","side":"Short","pnl":-266.76,"pct":-2.59,"tradePct":null},{"sym":"WING","date":"Jan 14","side":"Short","pnl":35.92,"pct":0.36,"tradePct":null},{"sym":"DDOG","date":"Jan 14","side":"Short","pnl":20.05,"pct":0.2,"tradePct":null},{"sym":"ADBE","date":"Jan 14","side":"Short","pnl":287.87,"pct":2.86,"tradePct":null},{"sym":"CAT","date":"Jan 15","side":"Short","pnl":-56.9,"pct":-0.55,"tradePct":null},{"sym":"ADBE","date":"Jan 15","side":"Short","pnl":137.65,"pct":1.34,"tradePct":null},{"sym":"ADBE","date":"Jan 17","side":"Short","pnl":-36.13,"pct":-0.35,"tradePct":null},{"sym":"DDOG","date":"Jan 22","side":"Short","pnl":11.12,"pct":0.11,"tradePct":null},{"sym":"ULCC","date":"Jan 22","side":"Long","pnl":-11.37,"pct":-0.11,"tradePct":null},{"sym":"GEV","date":"Jan 22","side":"Long","pnl":225.26,"pct":2.17,"tradePct":null},{"sym":"GEV","date":"Jan 22","side":"Long","pnl":284.17,"pct":2.67,"tradePct":null},{"sym":"RGTI","date":"Jan 22","side":"Long","pnl":-112.72,"pct":-1.03,"tradePct":null},{"sym":"RDDT","date":"Jan 22","side":"Long","pnl":-42.73,"pct":-0.4,"tradePct":null},{"sym":"MARA","date":"Jan 22","side":"Short","pnl":-5.53,"pct":-0.05,"tradePct":null},{"sym":"AMD","date":"Jan 22","side":"Short","pnl":-78.32,"pct":-0.73,"tradePct":null},{"sym":"TSLA","date":"Jan 22","side":"Short","pnl":-29.52,"pct":-0.28,"tradePct":null},{"sym":"BKNG","date":"Jan 22","side":"Short","pnl":143.84,"pct":1.35,"tradePct":null},{"sym":"BKNG","date":"Jan 22","side":"Short","pnl":52.07,"pct":0.48,"tradePct":null},{"sym":"LB","date":"Jan 25","side":"Long","pnl":-161.07,"pct":-1.49,"tradePct":null},{"sym":"BB","date":"Feb 03","side":"Long","pnl":-67.68,"pct":-0.63,"tradePct":null},{"sym":"ASAN","date":"Feb 03","side":"Long","pnl":-96.04,"pct":-0.91,"tradePct":null},{"sym":"SFM","date":"Feb 03","side":"Long","pnl":145.05,"pct":1.38,"tradePct":null},{"sym":"ADBE","date":"Feb 04","side":"Short","pnl":-224.04,"pct":-2.1,"tradePct":null},{"sym":"AMWD","date":"Feb 06","side":"Short","pnl":82.36,"pct":0.79,"tradePct":null},{"sym":"AMWD","date":"Feb 06","side":"Short","pnl":52.83,"pct":0.5,"tradePct":null},{"sym":"SFM","date":"Feb 12","side":"Long","pnl":285.56,"pct":2.7,"tradePct":null},{"sym":"TSLA","date":"Feb 12","side":"Short","pnl":346.44,"pct":3.19,"tradePct":null},{"sym":"AMD","date":"Feb 12","side":"Short","pnl":52.35,"pct":0.47,"tradePct":null},{"sym":"PEP","date":"Feb 12","side":"Short","pnl":-15.44,"pct":-0.14,"tradePct":null},{"sym":"TBRG","date":"Feb 13","side":"Long","pnl":339.9,"pct":3.02,"tradePct":null},{"sym":"RDW","date":"Feb 15","side":"Long","pnl":-64.64,"pct":-0.56,"tradePct":null},{"sym":"ALAB","date":"Feb 15","side":"Short","pnl":83.0,"pct":0.72,"tradePct":null},{"sym":"QTUM","date":"Feb 19","side":"Long","pnl":5.2,"pct":0.04,"tradePct":null},{"sym":"BKSY","date":"Feb 21","side":"Long","pnl":-77.39,"pct":-0.67,"tradePct":null},{"sym":"XOVR","date":"Feb 22","side":"Long","pnl":-85.9,"pct":-0.75,"tradePct":null},{"sym":"IRBT","date":"Feb 22","side":"Long","pnl":-81.11,"pct":-0.71,"tradePct":null},{"sym":"QTUM","date":"Feb 22","side":"Long","pnl":12.97,"pct":0.11,"tradePct":null},{"sym":"SE","date":"Feb 25","side":"Long","pnl":-32.39,"pct":-0.28,"tradePct":null},{"sym":"HSAI","date":"Feb 25","side":"Long","pnl":-126.04,"pct":-1.11,"tradePct":null},{"sym":"SE","date":"Feb 25","side":"Long","pnl":-42.55,"pct":-0.38,"tradePct":null},{"sym":"KGEI","date":"Feb 26","side":"Long","pnl":-47.06,"pct":-0.42,"tradePct":null},{"sym":"C","date":"Feb 26","side":"Short","pnl":322.36,"pct":2.9,"tradePct":null},{"sym":"GS","date":"Feb 26","side":"Short","pnl":236.15,"pct":2.06,"tradePct":null},{"sym":"JPM","date":"Feb 26","side":"Short","pnl":255.04,"pct":2.18,"tradePct":null},{"sym":"WMT","date":"Feb 26","side":"Short","pnl":2.04,"pct":0.02,"tradePct":null},{"sym":"GS","date":"Feb 26","side":"Short","pnl":20.68,"pct":0.17,"tradePct":null},{"sym":"C","date":"Feb 27","side":"Short","pnl":23.42,"pct":0.2,"tradePct":null},{"sym":"JPM","date":"Feb 27","side":"Short","pnl":30.61,"pct":0.26,"tradePct":null},{"sym":"GS","date":"Feb 27","side":"Short","pnl":23.66,"pct":0.2,"tradePct":null},{"sym":"TRVG","date":"Feb 27","side":"Long","pnl":-74.81,"pct":-0.62,"tradePct":null},{"sym":"CNL","date":"Feb 28","side":"Long","pnl":-77.81,"pct":-0.65,"tradePct":null},{"sym":"NIO","date":"Mar 01","side":"Long","pnl":-51.07,"pct":-0.43,"tradePct":null},{"sym":"SMTC","date":"Mar 01","side":"Short","pnl":-50.65,"pct":-0.43,"tradePct":null},{"sym":"PLTR","date":"Mar 04","side":"Short","pnl":-58.11,"pct":-0.49,"tradePct":null},{"sym":"BOAT","date":"Mar 07","side":"Short","pnl":-23.1,"pct":-0.2,"tradePct":null},{"sym":"ELF","date":"Mar 07","side":"Short","pnl":91.04,"pct":0.78,"tradePct":null},{"sym":"ELF","date":"Mar 11","side":"Short","pnl":-24.78,"pct":-0.21,"tradePct":null},{"sym":"BABA","date":"Mar 11","side":"Long","pnl":-77.77,"pct":-0.66,"tradePct":null},{"sym":"AMD","date":"Mar 20","side":"Long","pnl":-72.57,"pct":-0.62,"tradePct":null},{"sym":"BABA","date":"Mar 21","side":"Long","pnl":-128.67,"pct":-1.11,"tradePct":null},{"sym":"TUYA","date":"Mar 21","side":"Long","pnl":-9.1,"pct":-0.08,"tradePct":null},{"sym":"COMM","date":"Mar 28","side":"Long","pnl":-181.16,"pct":-1.58,"tradePct":null},{"sym":"ADBE","date":"Apr 05","side":"Short","pnl":485.83,"pct":4.3,"tradePct":null},{"sym":"CSCO","date":"Apr 05","side":"Short","pnl":702.46,"pct":5.96,"tradePct":null},{"sym":"ADBE","date":"Apr 05","side":"Short","pnl":80.17,"pct":0.64,"tradePct":null},{"sym":"CSCO","date":"Apr 05","side":"Short","pnl":81.16,"pct":0.65,"tradePct":null},{"sym":"TSLA","date":"Apr 07","side":"Short","pnl":-140.65,"pct":-1.11,"tradePct":null},{"sym":"TQQQ","date":"Apr 08","side":"Long","pnl":603.74,"pct":4.83,"tradePct":null},{"sym":"TSLA","date":"Apr 08","side":"Short","pnl":-71.37,"pct":-0.54,"tradePct":null},{"sym":"TSLA","date":"Apr 08","side":"Short","pnl":-339.97,"pct":-2.61,"tradePct":null},{"sym":"TSLA","date":"Apr 08","side":"Short","pnl":-150.52,"pct":-1.19,"tradePct":null},{"sym":"TSLA","date":"Apr 08","side":"Short","pnl":-351.17,"pct":-2.8,"tradePct":null},{"sym":"RGTI","date":"Apr 10","side":"Long","pnl":-62.07,"pct":-0.51,"tradePct":null},{"sym":"PLTR","date":"Apr 11","side":"Long","pnl":-104.18,"pct":-0.86,"tradePct":null},{"sym":"MSTR","date":"Apr 11","side":"Long","pnl":-113.24,"pct":-0.94,"tradePct":null},{"sym":"RKLB","date":"Apr 11","side":"Long","pnl":-74.79,"pct":-0.63,"tradePct":null},{"sym":"IONQ","date":"Apr 17","side":"Long","pnl":-98.22,"pct":-0.83,"tradePct":null},{"sym":"RR","date":"Apr 29","side":"Long","pnl":-140.3,"pct":-1.19,"tradePct":null},{"sym":"TWLO","date":"May 01","side":"Long","pnl":40.37,"pct":0.35,"tradePct":null},{"sym":"DUOL","date":"May 01","side":"Long","pnl":61.39,"pct":0.53,"tradePct":null},{"sym":"NNE","date":"May 20","side":"Long","pnl":59.64,"pct":0.51,"tradePct":null},{"sym":"USLM","date":"May 20","side":"Long","pnl":61.35,"pct":0.52,"tradePct":null},{"sym":"CEG","date":"May 21","side":"Long","pnl":145.7,"pct":1.23,"tradePct":null},{"sym":"OKLO","date":"May 21","side":"Long","pnl":112.8,"pct":0.94,"tradePct":null},{"sym":"GRND","date":"May 27","side":"Long","pnl":-22.13,"pct":-0.18,"tradePct":null},{"sym":"OKLO","date":"Jun 03","side":"Long","pnl":395.3,"pct":3.28,"tradePct":null},{"sym":"GRND","date":"Jun 04","side":"Long","pnl":-53.05,"pct":-0.43,"tradePct":null},{"sym":"CEG","date":"Jun 06","side":"Long","pnl":317.5,"pct":2.56,"tradePct":null},{"sym":"IBIT","date":"Jun 06","side":"Short","pnl":-180.02,"pct":-1.41,"tradePct":null},{"sym":"MSTR","date":"Jun 06","side":"Short","pnl":-101.7,"pct":-0.81,"tradePct":null},{"sym":"GRND","date":"Jun 12","side":"Short","pnl":-10.16,"pct":-0.08,"tradePct":null},{"sym":"GRND","date":"Jun 12","side":"Short","pnl":-12.03,"pct":-0.1,"tradePct":null},{"sym":"GRND","date":"Jun 12","side":"Short","pnl":-12.39,"pct":-0.1,"tradePct":null},{"sym":"GRND","date":"Jun 12","side":"Short","pnl":-7.01,"pct":-0.06,"tradePct":null},{"sym":"GRND","date":"Jun 12","side":"Short","pnl":-2.15,"pct":-0.02,"tradePct":null},{"sym":"QBTS","date":"Jun 13","side":"Long","pnl":-197.67,"pct":-1.59,"tradePct":null},{"sym":"OPFI","date":"Jun 13","side":"Long","pnl":671.95,"pct":5.51,"tradePct":null},{"sym":"CVNA","date":"Jun 13","side":"Long","pnl":801.05,"pct":6.22,"tradePct":null},{"sym":"GRND","date":"Jun 13","side":"Short","pnl":-1.79,"pct":-0.01,"tradePct":null},{"sym":"TAN","date":"Jun 16","side":"Short","pnl":-59.02,"pct":-0.43,"tradePct":null},{"sym":"AAOI","date":"Jun 16","side":"Short","pnl":-137.03,"pct":-1.01,"tradePct":null},{"sym":"GCT","date":"Jun 17","side":"Short","pnl":-54.34,"pct":-0.4,"tradePct":null},{"sym":"CEG","date":"Jun 18","side":"Long","pnl":-10.4,"pct":-0.08,"tradePct":null},{"sym":"GRPN","date":"Jun 23","side":"Long","pnl":198.31,"pct":1.48,"tradePct":null},{"sym":"OKLO","date":"Jun 24","side":"Long","pnl":2182.23,"pct":16.03,"tradePct":null},{"sym":"GEV","date":"Jun 24","side":"Long","pnl":83.8,"pct":0.53,"tradePct":null},{"sym":"TSLA","date":"Jun 25","side":"Long","pnl":-3.44,"pct":-0.02,"tradePct":null},{"sym":"TSLA","date":"Jun 25","side":"Long","pnl":-46.14,"pct":-0.29,"tradePct":null},{"sym":"TZOO","date":"Jun 26","side":"Short","pnl":-100.89,"pct":-0.64,"tradePct":null},{"sym":"CRWV","date":"Jun 26","side":"Long","pnl":-363.05,"pct":-2.31,"tradePct":null},{"sym":"ALAB","date":"Jun 26","side":"Short","pnl":-168.51,"pct":-1.1,"tradePct":null},{"sym":"GRPN","date":"Jul 01","side":"Long","pnl":-42.1,"pct":-0.28,"tradePct":null},{"sym":"SOXL","date":"Jul 01","side":"Long","pnl":51.86,"pct":0.34,"tradePct":null},{"sym":"NVDA","date":"Jul 01","side":"Long","pnl":28.0,"pct":0.18,"tradePct":null},{"sym":"IONQ","date":"Jul 01","side":"Long","pnl":-84.41,"pct":-0.55,"tradePct":null},{"sym":"LIF","date":"Jul 02","side":"Long","pnl":-133.21,"pct":-0.88,"tradePct":null},{"sym":"EAT","date":"Jul 03","side":"Long","pnl":-55.61,"pct":-0.37,"tradePct":null},{"sym":"NVDA","date":"Jul 10","side":"Long","pnl":80.2,"pct":0.54,"tradePct":null},{"sym":"PL","date":"Jul 10","side":"Long","pnl":221.47,"pct":1.47,"tradePct":null},{"sym":"AEVA","date":"Jul 10","side":"Long","pnl":-19.08,"pct":-0.13,"tradePct":null},{"sym":"SEZL","date":"Jul 10","side":"Long","pnl":613.69,"pct":4.03,"tradePct":null},{"sym":"QUBT","date":"Jul 11","side":"Long","pnl":820.36,"pct":5.17,"tradePct":null},{"sym":"IONQ","date":"Jul 12","side":"Long","pnl":-38.4,"pct":-0.23,"tradePct":null},{"sym":"IONQ","date":"Jul 15","side":"Long","pnl":-102.84,"pct":-0.62,"tradePct":null},{"sym":"BYND","date":"Jul 17","side":"Short","pnl":-151.9,"pct":-0.92,"tradePct":null},{"sym":"SOXL","date":"Jul 22","side":"Long","pnl":111.11,"pct":0.68,"tradePct":null},{"sym":"SEDG","date":"Jul 26","side":"Long","pnl":-246.81,"pct":-1.5,"tradePct":null},{"sym":"PL","date":"Jul 28","side":"Long","pnl":298.64,"pct":1.84,"tradePct":null},{"sym":"COIN","date":"Jul 29","side":"Long","pnl":28.71,"pct":0.17,"tradePct":null},{"sym":"UUUU","date":"Jul 30","side":"Long","pnl":-121.04,"pct":-0.73,"tradePct":null},{"sym":"ARQQ","date":"Jul 30","side":"Short","pnl":42.48,"pct":0.26,"tradePct":null},{"sym":"QS","date":"Jul 30","side":"Short","pnl":77.39,"pct":0.47,"tradePct":null},{"sym":"PL","date":"Jul 30","side":"Short","pnl":46.69,"pct":0.28,"tradePct":null},{"sym":"QS","date":"Jul 31","side":"Short","pnl":-49.88,"pct":-0.3,"tradePct":null},{"sym":"PL","date":"Jul 31","side":"Short","pnl":11.2,"pct":0.07,"tradePct":null},{"sym":"ARQQ","date":"Jul 31","side":"Short","pnl":33.71,"pct":0.2,"tradePct":null},{"sym":"SOXL","date":"Jul 31","side":"Long","pnl":-66.02,"pct":-0.4,"tradePct":null},{"sym":"SMTC","date":"Aug 01","side":"Long","pnl":-0.26,"pct":-0.0,"tradePct":null},{"sym":"ASTS","date":"Aug 01","side":"Long","pnl":206.23,"pct":1.25,"tradePct":null},{"sym":"PSIX","date":"Aug 01","side":"Long","pnl":-227.01,"pct":-1.35,"tradePct":null},{"sym":"SYM","date":"Aug 01","side":"Long","pnl":664.08,"pct":4.02,"tradePct":null},{"sym":"LIF","date":"Aug 01","side":"Long","pnl":313.49,"pct":1.82,"tradePct":null},{"sym":"RBLX","date":"Aug 01","side":"Short","pnl":-133.02,"pct":-0.76,"tradePct":null},{"sym":"AMZN","date":"Aug 01","side":"Long","pnl":34.82,"pct":0.2,"tradePct":null},{"sym":"UVXY","date":"Aug 04","side":"Long","pnl":-344.04,"pct":-1.98,"tradePct":null},{"sym":"PL","date":"Aug 05","side":"Short","pnl":-58.5,"pct":-0.34,"tradePct":null},{"sym":"CAR","date":"Aug 06","side":"Short","pnl":319.8,"pct":1.88,"tradePct":null},{"sym":"ARQQ","date":"Aug 06","side":"Short","pnl":-0.46,"pct":-0.0,"tradePct":null},{"sym":"HOOD","date":"Aug 14","side":"Long","pnl":-359.43,"pct":-2.07,"tradePct":null},{"sym":"RGTI","date":"Aug 14","side":"Long","pnl":-136.86,"pct":-0.81,"tradePct":null},{"sym":"LASR","date":"Aug 19","side":"Long","pnl":-93.84,"pct":-0.56,"tradePct":null},{"sym":"ABAT","date":"Aug 19","side":"Long","pnl":-160.22,"pct":-0.96,"tradePct":null},{"sym":"UUUU","date":"Aug 20","side":"Long","pnl":-204.09,"pct":-1.23,"tradePct":null},{"sym":"OPEN","date":"Aug 26","side":"Long","pnl":1397.87,"pct":8.54,"tradePct":null},{"sym":"OPEN","date":"Aug 26","side":"Long","pnl":899.91,"pct":5.06,"tradePct":null},{"sym":"KSS","date":"Aug 27","side":"Long","pnl":366.25,"pct":1.96,"tradePct":null},{"sym":"MP","date":"Aug 27","side":"Long","pnl":-169.97,"pct":-0.89,"tradePct":null},{"sym":"COO","date":"Aug 29","side":"Short","pnl":-210.23,"pct":-1.11,"tradePct":null},{"sym":"RDDT","date":"Sep 02","side":"Long","pnl":-307.61,"pct":-1.65,"tradePct":null},{"sym":"RR","date":"Sep 04","side":"Long","pnl":194.84,"pct":1.06,"tradePct":null},{"sym":"CAR","date":"Sep 17","side":"Short","pnl":-75.2,"pct":-0.41,"tradePct":null},{"sym":"RHLD","date":"Sep 20","side":"Long","pnl":-139.76,"pct":-0.76,"tradePct":null},{"sym":"RHLD","date":"Sep 20","side":"Long","pnl":-172.76,"pct":-0.94,"tradePct":null},{"sym":"AVGO","date":"Sep 25","side":"Long","pnl":375.66,"pct":2.07,"tradePct":null},{"sym":"DQ","date":"Oct 02","side":"Long","pnl":32.74,"pct":0.18,"tradePct":null},{"sym":"DQ","date":"Oct 07","side":"Long","pnl":-28.64,"pct":-0.15,"tradePct":null},{"sym":"DQ","date":"Oct 07","side":"Long","pnl":-13.99,"pct":-0.08,"tradePct":null},{"sym":"OPEN","date":"Oct 08","side":"Long","pnl":-250.78,"pct":-1.35,"tradePct":null},{"sym":"OPEN","date":"Oct 09","side":"Long","pnl":-203.79,"pct":-1.12,"tradePct":null},{"sym":"EAT","date":"Oct 10","side":"Short","pnl":-401.02,"pct":-2.22,"tradePct":null},{"sym":"AAPL","date":"Oct 11","side":"Short","pnl":20.46,"pct":0.12,"tradePct":null},{"sym":"ELF","date":"Oct 11","side":"Short","pnl":-25.0,"pct":-0.14,"tradePct":null},{"sym":"SOXL","date":"Oct 11","side":"Long","pnl":-97.48,"pct":-0.55,"tradePct":null},{"sym":"QS","date":"Oct 15","side":"Long","pnl":-127.56,"pct":-0.73,"tradePct":null},{"sym":"SIFY","date":"Oct 16","side":"Long","pnl":247.96,"pct":1.42,"tradePct":null},{"sym":"QMCO","date":"Oct 17","side":"Long","pnl":42.97,"pct":0.24,"tradePct":null},{"sym":"RR","date":"Oct 18","side":"Long","pnl":2303.59,"pct":13.0,"tradePct":null},{"sym":"VUZI","date":"Oct 22","side":"Long","pnl":-250.21,"pct":-1.25,"tradePct":null},{"sym":"SYM","date":"Oct 23","side":"Long","pnl":171.59,"pct":0.87,"tradePct":null},{"sym":"DDOG","date":"Oct 23","side":"Long","pnl":224.79,"pct":1.13,"tradePct":null},{"sym":"RR","date":"Oct 29","side":"Long","pnl":-164.21,"pct":-0.81,"tradePct":null},{"sym":"QS","date":"Oct 29","side":"Long","pnl":-392.38,"pct":-1.96,"tradePct":null},{"sym":"BITF","date":"Oct 30","side":"Long","pnl":-108.06,"pct":-0.55,"tradePct":null},{"sym":"IREN","date":"Oct 30","side":"Long","pnl":-39.22,"pct":-0.2,"tradePct":null},{"sym":"CAT","date":"Nov 05","side":"Long","pnl":-141.6,"pct":-0.73,"tradePct":null},{"sym":"AMD","date":"Nov 07","side":"Long","pnl":166.1,"pct":0.86,"tradePct":null},{"sym":"SYM","date":"Nov 07","side":"Long","pnl":-246.81,"pct":-1.27,"tradePct":null},{"sym":"QS","date":"Nov 07","side":"Long","pnl":-209.04,"pct":-1.09,"tradePct":null},{"sym":"NXT","date":"Nov 08","side":"Long","pnl":-345.21,"pct":-1.81,"tradePct":null},{"sym":"CIFR","date":"Nov 12","side":"Long","pnl":40.98,"pct":0.22,"tradePct":null}];
+
+    // ─── 2025 SORT STATE ───────────────────────────
+    let sort25col = 'date', sort25dir = 1;
+
+    function sort2025(col) {
+      if (sort25col === col) sort25dir *= -1;
+      else { sort25col = col; sort25dir = col === 'pnl' || col === 'pct' ? -1 : 1; }
+      document.querySelectorAll('[id^="s25-"]').forEach(el => { el.classList.remove('active'); el.textContent = '↕'; });
+      const arr = document.getElementById('s25-' + col);
+      if (arr) { arr.classList.add('active'); arr.textContent = sort25dir === 1 ? '↑' : '↓'; }
+      const f = document.querySelector('#btn25-all.active-btn') ? 'all' : document.querySelector('#btn25-win.active-btn') ? 'win' : 'loss';
+      render2025(f);
+    }
+
+    function render2025(filter) {
+      const tbody = document.getElementById('tradeBody2025');
+      if (!tbody) return;
+      let data = TRADES.filter(t => filter === 'all' || (filter === 'win' ? t.pnl > 0 : t.pnl < 0));
+      data = data.slice().sort((a, b) => {
+        const va = a[sort25col], vb = b[sort25col];
+        if (typeof va === 'string') return va.localeCompare(vb) * sort25dir;
+        return ((va ?? 0) - (vb ?? 0)) * sort25dir;
+      });
+      tbody.innerHTML = data.map(t => {
+        const cls = t.pnl > 0 ? 'green' : 'red';
+        return `<tr>
+          <td style="color:var(--text-dim);font-family:var(--mono);font-size:11px;">${t.date}</td>
+          <td class="gold" style="font-family:var(--mono);font-weight:500;">${t.sym}</td>
+          <td style="color:var(--text-dim);font-size:11px;">${t.side}</td>
+          <td style="text-align:right;font-family:var(--mono);" class="${cls}">${t.pnl > 0 ? '+' : ''}$${Math.abs(t.pnl).toFixed(2)}</td>
+          <td style="text-align:right;font-family:var(--mono);font-size:11px;" class="${cls}">${t.pct > 0 ? '+' : ''}${t.pct}%</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function filter2025(f) {
+      ['all','win','loss'].forEach(id => {
+        const b = document.getElementById('btn25-' + id);
+        if (b) b.className = 'filter-btn' + (id === f ? ' active-btn' : '');
+      });
+      render2025(f);
+    }
+
+    // ─── 2026 SORT STATE ───────────────────────────
+    let sort26col = 'date', sort26dir = 1;
+
+    function sort2026(col) {
+      if (sort26col === col) sort26dir *= -1;
+      else { sort26col = col; sort26dir = col === 'pnl' || col === 'pct' || col === 'tradePct' ? -1 : 1; }
+      document.querySelectorAll('[id^="s26-"]').forEach(el => { el.classList.remove('active'); el.textContent = '↕'; });
+      const arr = document.getElementById('s26-' + col);
+      if (arr) { arr.classList.add('active'); arr.textContent = sort26dir === 1 ? '↑' : '↓'; }
+      const f = document.querySelector('#btn26-all.active-btn') ? 'all' : document.querySelector('#btn26-win.active-btn') ? 'win' : 'loss';
+      render2026(f);
+    }
+
+    function render2026(filter) {
+      const tbody = document.getElementById('tradeBody2026');
+      if (!tbody) return;
+      let data = TRADES_2026.filter(t => filter === 'all' || (filter === 'win' ? t.pnl > 0 : t.pnl < 0));
+      data = data.slice().sort((a, b) => {
+        const va = a[sort26col] ?? -Infinity, vb = b[sort26col] ?? -Infinity;
+        if (typeof va === 'string') return va.localeCompare(vb) * sort26dir;
+        return (va - vb) * sort26dir;
+      });
+      tbody.innerHTML = data.map(t => {
+        const cls = t.pnl > 0 ? 'green' : 'red';
+        const tpStr = t.tradePct !== null
+          ? `<span class="${t.tradePct >= 0 ? 'green' : 'red'}">${t.tradePct >= 0 ? '+' : ''}${t.tradePct.toFixed(1)}%</span>`
+          : `<span style="color:var(--text-dim)">—</span>`;
+        return `<tr>
+          <td style="color:var(--text-dim);font-family:var(--mono);font-size:11px;">${t.date}</td>
+          <td class="gold" style="font-family:var(--mono);font-weight:500;">${t.sym}</td>
+          <td style="color:var(--text-dim);font-size:11px;">${t.side}</td>
+          <td style="text-align:right;font-family:var(--mono);" class="${cls}">${t.pnl > 0 ? '+' : ''}$${Math.abs(t.pnl).toFixed(2)}</td>
+          <td style="text-align:right;font-family:var(--mono);font-size:11px;" class="${cls}">${t.pct > 0 ? '+' : ''}${t.pct}%</td>
+          <td style="text-align:right;font-family:var(--mono);font-size:11px;">${tpStr}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function filter2026(f) {
+      ['all','win','loss'].forEach(id => {
+        const b = document.getElementById('btn26-' + id);
+        if (b) b.className = 'filter-btn' + (id === f ? ' active-btn' : '');
+      });
+      render2026(f);
+    }
+
+    /* ─── EQUITY CURVE ───────────────────────────── */
+    function drawEquityChart() {
+      const canvas = document.getElementById('equityChart');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const H = 260;
+      canvas.width  = canvas.parentElement.offsetWidth * dpr;
+      canvas.height = H * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const W = canvas.parentElement.offsetWidth;
+      const pad = { top: 24, right: 24, bottom: 44, left: 70 };
+      const cw = W - pad.left - pad.right;
+      const ch = H - pad.top - pad.bottom;
+
+      const minP = Math.min(...CUM_PCT, 0);
+      const maxP = Math.max(...CUM_PCT, 0);
+      const range = maxP - minP || 1;
+      const xOf = i => pad.left + (i / (CUM_PCT.length - 1)) * cw;
+      const yOf = v => pad.top + ch - ((v - minP) / range) * ch;
+
+      [0, 25, 50, 75].forEach(v => {
+        if (v < minP || v > maxP) return;
+        const y = yOf(v);
+        ctx.beginPath(); ctx.setLineDash([3,4]);
+        ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.lineWidth = 1;
+        ctx.moveTo(pad.left, y); ctx.lineTo(pad.left + cw, y);
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1;
+      ctx.moveTo(pad.left, yOf(0)); ctx.lineTo(pad.left + cw, yOf(0));
+      ctx.stroke();
+
+      const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + ch);
+      grad.addColorStop(0, 'rgba(61,220,151,0.22)');
+      grad.addColorStop(1, 'rgba(61,220,151,0.02)');
+      ctx.beginPath();
+      ctx.moveTo(xOf(0), yOf(CUM_PCT[0]));
+      CUM_PCT.forEach((v,i) => { if(i) ctx.lineTo(xOf(i), yOf(v)); });
+      ctx.lineTo(xOf(CUM_PCT.length-1), yOf(minP));
+      ctx.lineTo(xOf(0), yOf(minP));
+      ctx.closePath();
+      ctx.fillStyle = grad; ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(xOf(0), yOf(CUM_PCT[0]));
+      CUM_PCT.forEach((v,i) => { if(i) ctx.lineTo(xOf(i), yOf(v)); });
+      ctx.strokeStyle = '#3ddc97'; ctx.lineWidth = 2; ctx.stroke();
+
+      CUM_PCT.forEach((v,i) => {
+        ctx.beginPath(); ctx.arc(xOf(i), yOf(v), 3.5, 0, Math.PI*2);
+        ctx.fillStyle = '#3ddc97'; ctx.fill();
+      });
+
+      ctx.font = '10px IBM Plex Mono, monospace';
+      ctx.fillStyle = '#5a6272'; ctx.textAlign = 'center';
+      MONTH_LABELS.forEach((l,i) => ctx.fillText(l, xOf(i), H - 10));
+
+      ctx.textAlign = 'right';
+      [0, 25, 50, 75, 86.4].forEach(v => {
+        if (v < minP - 2 || v > maxP + 2) return;
+        const lbl = (v > 0 ? '+' : '') + v + '%';
+        ctx.fillStyle = v > 0 ? '#3ddc97' : v < 0 ? '#e05c5c' : '#5a6272';
+        ctx.fillText(lbl, pad.left - 8, yOf(v) + 4);
+      });
+    }
+
+    /* ─── MONTHLY BARS ───────────────────────────── */
+    function drawMonthlyChart() {
+      const canvas = document.getElementById('monthlyChart');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const H = 200;
+      canvas.width  = canvas.parentElement.offsetWidth * dpr;
+      canvas.height = H * dpr;
+      canvas.style.height = H + 'px';
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const W = canvas.parentElement.offsetWidth;
+      const pad = { top: 16, right: 16, bottom: 28, left: 60 };
+      const cw = W - pad.left - pad.right;
+      const ch = H - pad.top - pad.bottom;
+      const n = MONTHLY_PCT.length;
+      const gap = cw / n;
+      const barW = gap * 0.62;
+      const absMax = Math.max(...MONTHLY_PCT.map(Math.abs), 1);
+      const y0 = pad.top + ch * (absMax / (absMax * 2));
+
+      ctx.beginPath(); ctx.setLineDash([3,4]);
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1;
+      ctx.moveTo(pad.left, y0); ctx.lineTo(pad.left + cw, y0);
+      ctx.stroke(); ctx.setLineDash([]);
+
+      MONTHLY_PCT.forEach((v, i) => {
+        const cx = pad.left + i * gap + gap / 2;
+        const barH = (Math.abs(v) / absMax) * (ch / 2 - 4);
+        const x = cx - barW / 2;
+        const y = v >= 0 ? y0 - barH : y0;
+        if (Math.abs(v) < 0.01) return;
+        ctx.fillStyle = v > 0 ? 'rgba(61,220,151,0.6)' : 'rgba(224,92,92,0.6)';
+        ctx.fillRect(x, y, barW, barH);
+        ctx.font = '9px IBM Plex Mono, monospace';
+        ctx.fillStyle = v > 0 ? '#3ddc97' : '#e05c5c';
+        ctx.textAlign = 'center';
+        const label = (v > 0 ? '+' : '') + v + '%';
+        ctx.fillText(label, cx, v >= 0 ? y - 4 : y + barH + 11);
+      });
+
+      ctx.fillStyle = '#5a6272'; ctx.textAlign = 'center';
+      MONTH_LABELS.forEach((l,i) => {
+        const cx = pad.left + i * gap + gap / 2;
+        ctx.fillText(l, cx, H - 6);
+      });
+    }
+
+    function initCharts() { drawEquityChart(); drawMonthlyChart(); }
+    window.addEventListener('load', initCharts);
+    window.addEventListener('resize', initCharts);
+    window.addEventListener('load', () => { render2025('all'); render2026('all'); });
+    window.addEventListener('load', loadOpenPositions);
+
+    /* ─── TOTAL RETURN PAGE ──────────────────────── */
+    const TOTAL_MONTHLY = [
+      { label: 'Mar-24', val: 7385,  pnl:  227,   pct:  3.17, yr: '2024' },
+      { label: 'Apr-24', val: 7154,  pnl: -231,   pct: -3.13, yr: '2024' },
+      { label: 'May-24', val: 9764,  pnl:  2610,  pct: 36.48, yr: '2024' },
+      { label: 'Jun-24', val: 8114,  pnl: -1650,  pct:-16.90, yr: '2024' },
+      { label: 'Jul-24', val: 7774,  pnl: -340,   pct: -4.19, yr: '2024' },
+      { label: 'Aug-24', val: 8752,  pnl:  978,   pct: 12.58, yr: '2024' },
+      { label: 'Sep-24', val: 9201,  pnl:  449,   pct:  5.13, yr: '2024' },
+      { label: 'Oct-24', val: 8677,  pnl: -524,   pct: -5.70, yr: '2024' },
+      { label: 'Nov-24', val: 10134, pnl:  1457,  pct: 16.79, yr: '2024' },
+      { label: 'Dec-24', val: 10446, pnl:  312,   pct:  3.08, yr: '2024' },
+      { label: 'Jan-25', val: 11086, pnl:  640,   pct:  6.13, yr: '2025' },
+      { label: 'Feb-25', val: 11495, pnl:  409,   pct:  3.69, yr: '2025' },
+      { label: 'Mar-25', val: 11022, pnl: -473,   pct: -4.11, yr: '2025' },
+      { label: 'Apr-25', val: 11498, pnl:  476,   pct:  4.32, yr: '2025' },
+      { label: 'May-25', val: 16090, pnl:  4592,  pct: 39.94, yr: '2025' },
+      { label: 'Jun-25', val: 17375, pnl:  1285,  pct:  7.99, yr: '2025' },
+      { label: 'Jul-25', val: 18164, pnl:  789,   pct:  4.54, yr: '2025' },
+      { label: 'Aug-25', val: 19309, pnl:  1145,  pct:  6.30, yr: '2025' },
+      { label: 'Sep-25', val: 19683, pnl:  374,   pct:  1.94, yr: '2025' },
+      { label: 'Oct-25', val: 19855, pnl:  172,   pct:  0.87, yr: '2025' },
+      { label: 'Nov-25', val: 18455, pnl: -1400,  pct: -7.05, yr: '2025' },
+      { label: 'Dec-25', val: 18334, pnl: -121,   pct: -0.66, yr: '2025' },
+      { label: 'Jan-26', val: 25348, pnl:  7014,  pct: 38.26, yr: '2026' },
+    ];
+
+    function drawTotalGrowthChart() {
+      const canvas = document.getElementById('totalGrowthChart');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const H = 280;
+      canvas.width = canvas.parentElement.offsetWidth * dpr;
+      canvas.height = H * dpr;
+      canvas.style.height = H + 'px';
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const W = canvas.parentElement.offsetWidth;
+      const pad = { top: 20, right: 20, bottom: 36, left: 68 };
+      const cw = W - pad.left - pad.right;
+      const ch = H - pad.top - pad.bottom;
+
+      // include starting point
+      const allVals = [7158, ...TOTAL_MONTHLY.map(d => d.val)];
+      const allLabels = ['Start', ...TOTAL_MONTHLY.map(d => d.label)];
+      const minV = Math.min(...allVals) * 0.96;
+      const maxV = Math.max(...allVals) * 1.04;
+      const n = allVals.length;
+      const xStep = cw / (n - 1);
+
+      const toX = i => pad.left + i * xStep;
+      const toY = v => pad.top + ch - ((v - minV) / (maxV - minV)) * ch;
+
+      // grid lines
+      const ticks = 5;
+      ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= ticks; i++) {
+        const v = minV + (maxV - minV) * (i / ticks);
+        const y = toY(v);
+        ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(pad.left + cw, y); ctx.stroke();
+        ctx.fillStyle = 'rgba(180,180,180,0.45)';
+        ctx.font = `${10 * dpr / dpr}px monospace`;
+        ctx.textAlign = 'right';
+        ctx.fillText('$' + Math.round(v / 1000) + 'K', pad.left - 8, y + 4);
+      }
+
+      // gradient fill
+      const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + ch);
+      grad.addColorStop(0, 'rgba(61,220,151,0.22)');
+      grad.addColorStop(1, 'rgba(61,220,151,0.0)');
+      ctx.beginPath();
+      ctx.moveTo(toX(0), toY(allVals[0]));
+      allVals.forEach((v, i) => { if (i > 0) ctx.lineTo(toX(i), toY(v)); });
+      ctx.lineTo(toX(n - 1), pad.top + ch);
+      ctx.lineTo(toX(0), pad.top + ch);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // line
+      ctx.beginPath();
+      ctx.strokeStyle = '#3ddc97';
+      ctx.lineWidth = 2;
+      ctx.lineJoin = 'round';
+      allVals.forEach((v, i) => { i === 0 ? ctx.moveTo(toX(i), toY(v)) : ctx.lineTo(toX(i), toY(v)); });
+      ctx.stroke();
+
+      // dots + labels (every 4th)
+      allVals.forEach((v, i) => {
+        if (i % 4 === 0 || i === n - 1) {
+          ctx.beginPath();
+          ctx.arc(toX(i), toY(v), 3.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#3ddc97';
+          ctx.fill();
+          ctx.fillStyle = 'rgba(180,180,180,0.55)';
+          ctx.font = `9px monospace`;
+          ctx.textAlign = 'center';
+          ctx.fillText(allLabels[i], toX(i), pad.top + ch + 18);
+        }
+      });
+
+      // highlight Jan 26 (last point)
+      const lastX = toX(n - 1), lastY = toY(allVals[n - 1]);
+      ctx.beginPath();
+      ctx.arc(lastX, lastY, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#c9a84c';
+      ctx.fill();
+    }
+
+    function drawTotalMonthlyChart() {
+      const canvas = document.getElementById('totalMonthlyChart');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const H = 260;
+      canvas.width = canvas.parentElement.offsetWidth * dpr;
+      canvas.height = H * dpr;
+      canvas.style.height = H + 'px';
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const W = canvas.parentElement.offsetWidth;
+      const pad = { top: 20, right: 12, bottom: 38, left: 52 };
+      const cw = W - pad.left - pad.right;
+      const ch = H - pad.top - pad.bottom;
+      const data = TOTAL_MONTHLY;
+      const n = data.length;
+      const absMax = Math.max(...data.map(d => Math.abs(d.pct)), 1);
+      const gap = cw / n;
+      const barW = gap * 0.72;
+      const y0 = pad.top + ch * (absMax / (absMax * 2));
+
+      // zero line
+      ctx.beginPath(); ctx.setLineDash([3, 4]);
+      ctx.strokeStyle = 'rgba(255,255,255,0.1)'; ctx.lineWidth = 1;
+      ctx.moveTo(pad.left, y0); ctx.lineTo(pad.left + cw, y0);
+      ctx.stroke(); ctx.setLineDash([]);
+
+      data.forEach((d, i) => {
+        const cx = pad.left + i * gap + gap / 2;
+        const barH = (Math.abs(d.pct) / absMax) * (ch / 2 - 4);
+        const isPos = d.pct >= 0;
+        const x = cx - barW / 2;
+        const y = isPos ? y0 - barH : y0;
+        ctx.fillStyle = isPos ? 'rgba(61,220,151,0.75)' : 'rgba(255,90,90,0.65)';
+        ctx.fillRect(x, y, barW, barH);
+
+        // month label
+        ctx.fillStyle = 'rgba(180,180,180,0.45)';
+        ctx.font = '8.5px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(d.label.slice(0, 3), cx, pad.top + ch + 14);
+
+        // year dividers
+        if (i > 0 && data[i].yr !== data[i - 1].yr) {
+          ctx.strokeStyle = 'rgba(201,168,76,0.3)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([2, 3]);
+          ctx.beginPath();
+          ctx.moveTo(pad.left + i * gap, pad.top);
+          ctx.lineTo(pad.left + i * gap, pad.top + ch + 20);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = 'rgba(201,168,76,0.55)';
+          ctx.font = '9px monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText(data[i].yr, pad.left + i * gap + 3, pad.top - 6);
+        }
+      });
+
+      // y-axis labels
+      [-20, -10, 0, 10, 20, 30, 40].forEach(v => {
+        const y = y0 - (v / absMax) * (ch / 2);
+        if (y > pad.top && y < pad.top + ch) {
+          ctx.fillStyle = 'rgba(180,180,180,0.35)';
+          ctx.font = '9px monospace';
+          ctx.textAlign = 'right';
+          ctx.fillText(v + '%', pad.left - 6, y + 3);
+        }
+      });
+    }
+
+    function renderTotalMonthly() {
+      const tbody = document.getElementById('totalMonthlyBody');
+      if (!tbody) return;
+      tbody.innerHTML = TOTAL_MONTHLY.map(d => {
+        const cls = d.pnl >= 0 ? 'green' : 'red';
+        return `<tr>
+          <td style="font-family:var(--mono);font-size:11px;">${d.label}</td>
+          <td style="text-align:right;font-family:var(--mono);">$${d.val.toLocaleString()}</td>
+          <td style="text-align:right;font-family:var(--mono);" class="${cls}">${d.pnl >= 0 ? '+' : ''}$${Math.abs(d.pnl).toLocaleString()}</td>
+          <td style="text-align:right;font-family:var(--mono);" class="${cls}">${d.pct >= 0 ? '+' : ''}${d.pct.toFixed(2)}%</td>
+          <td style="font-family:var(--mono);font-size:10px;color:var(--text-dim);">${d.yr}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function initTotalCharts() {
+      drawTotalGrowthChart();
+      drawTotalMonthlyChart();
+      renderTotalMonthly();
+    }
+
+    window.addEventListener('load', initTotalCharts);
+    window.addEventListener('resize', () => { drawTotalGrowthChart(); drawTotalMonthlyChart(); });
+
+    /* ─── OPEN POSITIONS — LIVE PRICES ──────────── */
+    const OPEN_POSITIONS = [
+      { sym: 'ASML',  name: 'ASML Holding',       qty: 5,   avgCost: 1474.285 },
+      { sym: 'Q',     name: 'Qnity Electronics',   qty: 10,  avgCost: 109.57   },
+      { sym: 'SNDK',  name: 'SanDisk Corp',         qty: 4,   avgCost: 243.99   },
+      { sym: 'TER',   name: 'Teradyne Inc',         qty: 15,  avgCost: 208.2626 },
+      { sym: 'UCTT',  name: 'Ultra Clean Holdings', qty: 120, avgCost: 48.65    },
+      { sym: 'WDC',   name: 'Western Digital',      qty: 13,  avgCost: 302.701  },
+    ];
+
+    const CORS_PROXY = 'https://corsproxy.io/?';
+    const YAHOO_BASE = 'https://query1.finance.yahoo.com/v8/finance/chart/';
+
+    async function fetchPrice(sym) {
+      const urls = [
+        CORS_PROXY + encodeURIComponent(YAHOO_BASE + sym + '?interval=1d&range=2d'),
+        'https://query2.finance.yahoo.com/v8/finance/chart/' + sym + '?interval=1d&range=2d',
+      ];
+      for (const url of urls) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const meta = data?.chart?.result?.[0]?.meta;
+          if (!meta) continue;
+          const price = meta.regularMarketPrice;
+          const prev = meta.chartPreviousClose ?? meta.previousClose ?? meta.regularMarketPreviousClose;
+          if (!price) continue;
+          return { price, prev, change: prev ? price - prev : 0, changePct: prev ? ((price - prev)/prev)*100 : 0 };
+        } catch(e) { continue; }
+      }
+      return null;
+    }
+
+    async function loadOpenPositions() {
+      const loadEl = document.getElementById('open-pos-loading-26');
+      const tableEl = document.getElementById('open-pos-table-26');
+      const errEl = document.getElementById('open-pos-error-26');
+
+      try {
+        const results = await Promise.all(OPEN_POSITIONS.map(async pos => {
+          const q = await fetchPrice(pos.sym);
+          return { ...pos, quote: q };
+        }));
+
+        const tbody = document.getElementById('openPosBody26');
+        let totalCost = 0, totalValue = 0;
+
+        tbody.innerHTML = results.map(pos => {
+          const price = pos.quote?.price ?? null;
+          const costBasis = pos.qty * pos.avgCost;
+          totalCost += costBasis;
+          const mktValue = price ? pos.qty * price : null;
+          if (mktValue) totalValue += mktValue;
+          const unrealPnl = price ? mktValue - costBasis : null;
+          const returnPct = price ? ((price - pos.avgCost) / pos.avgCost) * 100 : null;
+          const dayChange = pos.quote?.changePct ?? null;
+
+          const priceStr = price
+            ? `<span style="font-family:var(--mono);">$${price.toFixed(2)}</span>
+               <span style="font-size:9px;margin-left:4px;color:${dayChange >= 0 ? 'var(--green)' : 'var(--red)'};">${dayChange >= 0 ? '+' : ''}${dayChange?.toFixed(2) ?? ''}%</span>`
+            : `<span style="color:var(--text-dim);">—</span>`;
+
+          const pnlCls = unrealPnl === null ? '' : unrealPnl >= 0 ? 'green' : 'red';
+          const pnlStr = unrealPnl === null ? '—'
+            : `${unrealPnl >= 0 ? '+' : ''}$${Math.abs(unrealPnl).toFixed(0)}`;
+          const retStr = returnPct === null ? '—'
+            : `${returnPct >= 0 ? '+' : ''}${returnPct.toFixed(1)}%`;
+
+          return `<tr>
+            <td class="gold" style="font-family:var(--mono);font-weight:500;">${pos.sym}</td>
+            <td style="color:var(--text-dim);font-size:11px;">${pos.name}</td>
+            <td style="text-align:right;font-family:var(--mono);">${pos.qty}</td>
+            <td style="text-align:right;font-family:var(--mono);">$${pos.avgCost.toFixed(2)}</td>
+            <td style="text-align:right;">${priceStr}</td>
+            <td style="text-align:right;font-family:var(--mono);">${mktValue ? '$' + mktValue.toFixed(0) : '—'}</td>
+            <td style="text-align:right;font-family:var(--mono);" class="${pnlCls}">${pnlStr}</td>
+            <td style="text-align:right;font-family:var(--mono);" class="${pnlCls}">${retStr}</td>
+          </tr>`;
+        }).join('');
+
+        const totalUnreal = totalValue - totalCost;
+        const totalRetPct = (totalUnreal / totalCost) * 100;
+        document.getElementById('open-pos-totals-26').innerHTML = `
+          <div><span style="color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;font-size:9px;">Total Cost Basis</span><br><span style="color:var(--text-bright);font-size:14px;">$${totalCost.toFixed(0)}</span></div>
+          <div><span style="color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;font-size:9px;">Market Value</span><br><span style="color:var(--text-bright);font-size:14px;">$${totalValue.toFixed(0)}</span></div>
+          <div><span style="color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;font-size:9px;">Unrealised P&L</span><br><span style="color:${totalUnreal >= 0 ? 'var(--green)' : 'var(--red)'};font-size:14px;">${totalUnreal >= 0 ? '+' : ''}$${Math.abs(totalUnreal).toFixed(0)}</span></div>
+          <div><span style="color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;font-size:9px;">Return</span><br><span style="color:${totalRetPct >= 0 ? 'var(--green)' : 'var(--red)'};font-size:14px;">${totalRetPct >= 0 ? '+' : ''}${totalRetPct.toFixed(1)}%</span></div>
+          <div><span style="color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;font-size:9px;">Positions</span><br><span style="color:var(--text-bright);font-size:14px;">6 Long</span></div>
+        `;
+
+        document.getElementById('pos-updated-26').textContent =
+          `Prices fetched: ${new Date().toLocaleTimeString('en-AU', {hour:'2-digit',minute:'2-digit'})} AEDT · Auto-refreshes every 60s`;
+
+        loadEl.style.display = 'none';
+        tableEl.style.display = 'block';
+
+        // refresh every 60s
+        setTimeout(loadOpenPositions, 60000);
+      } catch(e) {
+        loadEl.style.display = 'none';
+        errEl.style.display = 'block';
+        errEl.textContent = 'Unable to fetch live prices. Check network or try refreshing.';
+      }
+    }
+
+  </script>
+
+  <!-- ════════════════ 2026 YTD PAGE ════════════════ -->
+  <div id="page-perf2026" class="page">
+    <div class="page-header">
+      <div class="page-tag">Analytics — Year to Date</div>
+      <h1 class="page-title">2026 <em>YTD</em></h1>
+      <p class="page-desc">Live data from IBKR account statement. Jan 1 – Feb 19 2026. Starting capital: $18,334. Includes open positions with live pricing.</p>
+    </div>
+
+    <nav class="subnav">
+      <a href="#p26-stats" class="subnav-link active"><span class="num">01</span> Key Statistics</a>
+      <div class="subnav-divider"></div>
+      <a href="#p26-open" class="subnav-link"><span class="num">02</span> Open Positions</a>
+      <div class="subnav-divider"></div>
+      <a href="#p26-symbols" class="subnav-link"><span class="num">03</span> By Symbol</a>
+      <div class="subnav-divider"></div>
+      <a href="#p26-trades" class="subnav-link"><span class="num">04</span> Trade Log</a>
+    </nav>
+
+    <div class="content">
+
+      <!-- 2026 KEY STATS -->
+      <div class="section-block" id="p26-stats">
+        <h2>Key Statistics — 2026 YTD</h2>
+        <div class="section-rule"></div>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-label">YTD Return (Realised)</div>
+            <div class="stat-value green">+$3,995</div>
+            <div class="stat-sub">on $18,334 starting capital</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">YTD % Return</div>
+            <div class="stat-value green">+21.8%</div>
+            <div class="stat-sub">realised closed trades</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Win Rate</div>
+            <div class="stat-value gold">57.1%</div>
+            <div class="stat-sub">8W / 6L of 14 closed trades</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Best Trade (% Trade)</div>
+            <div class="stat-value green">+98.0%</div>
+            <div class="stat-sub">SNDK — Jan 28</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Worst Trade</div>
+            <div class="stat-value red">−$412</div>
+            <div class="stat-sub">ELVA — Feb 4</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Commissions</div>
+            <div class="stat-value">−$35.21</div>
+            <div class="stat-sub">Jan 1 – Feb 19</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Open Positions</div>
+            <div class="stat-value gold">6</div>
+            <div class="stat-sub">ASML, Q, SNDK, TER, UCTT, WDC</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Account NAV</div>
+            <div class="stat-value">$26,183</div>
+            <div class="stat-sub">as at Feb 19 2026</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">TWR (IBKR)</div>
+            <div class="stat-value green">+42.8%</div>
+            <div class="stat-sub">time-weighted return YTD</div>
+          </div>
+        </div>
+        <div style="margin-top:24px;padding:20px 24px;background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--accent);">
+          <p style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.05em;line-height:1.9;">
+            <span style="color:var(--accent);">// 2026 YTD —</span> Strong start driven by SNDK (+98% on position) and TER (+14.7%). Six positions currently open in semiconductor/tech names. Closed P&L of +$3,995 through Feb 19, with significant unrealised gains in open book. Win rate up from 2025's 40.6% — early days but process is consistent.
+          </p>
+        </div>
+      </div>
+
+      <!-- 2026 OPEN POSITIONS -->
+      <div class="section-block" id="p26-open">
+        <h2>Open Positions — Live</h2>
+        <div class="section-rule"></div>
+        <p>Current open positions as at 19 Feb 2026. All longs. Prices fetched live — refreshes every 60 seconds.</p>
+        <div id="open-pos-loading-26" style="font-family:var(--mono);font-size:11px;color:var(--text-dim);margin-top:20px;letter-spacing:0.08em;">
+          Fetching live prices<span class="loading-dots">...</span>
+        </div>
+        <div id="open-pos-table-26" style="display:none;margin-top:4px;">
+          <div style="margin-bottom:12px;font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.08em;" id="pos-updated-26"></div>
+          <table class="data-table" style="font-size:12px;">
+            <thead>
+              <tr>
+                <th>Symbol</th>
+                <th>Name</th>
+                <th style="text-align:right;">Qty</th>
+                <th style="text-align:right;">Avg Cost</th>
+                <th style="text-align:right;">Live Price</th>
+                <th style="text-align:right;">Mkt Value</th>
+                <th style="text-align:right;">Unreal. P&L</th>
+                <th style="text-align:right;">Return %</th>
+              </tr>
+            </thead>
+            <tbody id="openPosBody26"></tbody>
+          </table>
+          <div id="open-pos-totals-26" style="margin-top:12px;padding:16px 20px;background:var(--bg2);border:1px solid var(--border2);display:flex;gap:40px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;"></div>
+        </div>
+        <div id="open-pos-error-26" style="display:none;font-family:var(--mono);font-size:11px;color:var(--red);margin-top:20px;"></div>
+      </div>
+
+      <!-- 2026 BY SYMBOL -->
+      <div class="section-block" id="p26-symbols">
+        <h2>Performance by Symbol — 2026 YTD</h2>
+        <div class="section-rule"></div>
+        <p>Closed P&L per ticker. <em>% Trade</em> = return on position cost basis from IBKR statement.</p>
+        <div style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+          <div>
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--green);margin-bottom:12px;">▲ Winners</div>
+            <table class="data-table">
+              <thead><tr><th>Symbol</th><th style="text-align:right;">P&amp;L</th><th style="text-align:right;">% Trade</th></tr></thead>
+              <tbody>
+                <tr><td class="gold">SNDK</td><td style="text-align:right;" class="green">+$3,351</td><td style="text-align:right;" class="green">+98.0%</td></tr>
+                <tr><td class="gold">AA</td><td style="text-align:right;" class="green">+$630</td><td style="text-align:right;" class="green">+11.2%</td></tr>
+                <tr><td class="gold">UCTT</td><td style="text-align:right;" class="green">+$470</td><td style="text-align:right;" class="green">+12.1%</td></tr>
+                <tr><td class="gold">HOOD</td><td style="text-align:right;" class="green">+$339</td><td style="text-align:right;" class="green">+6.1%</td></tr>
+                <tr><td class="gold">MU</td><td style="text-align:right;" class="green">+$240</td><td style="text-align:right;" class="green">+4.1%</td></tr>
+                <tr><td class="gold">TER</td><td style="text-align:right;" class="green">+$306</td><td style="text-align:right;" class="green">+14.7%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--red);margin-bottom:12px;">▼ Losers</div>
+            <table class="data-table">
+              <thead><tr><th>Symbol</th><th style="text-align:right;">P&amp;L</th><th style="text-align:right;">% Trade</th></tr></thead>
+              <tbody>
+                <tr><td>ELVA</td><td style="text-align:right;" class="red">−$412</td><td style="text-align:right;" class="red">−6.1%</td></tr>
+                <tr><td>KRMN</td><td style="text-align:right;" class="red">−$320</td><td style="text-align:right;" class="red">−4.3%</td></tr>
+                <tr><td>SLV</td><td style="text-align:right;" class="red">−$251</td><td style="text-align:right;" class="red">−2.5%</td></tr>
+                <tr><td>CIEN</td><td style="text-align:right;" class="red">−$188</td><td style="text-align:right;" class="red">−3.8%</td></tr>
+                <tr><td>ASML</td><td style="text-align:right;" class="red">−$122</td><td style="text-align:right;" class="red">−1.7%</td></tr>
+                <tr><td>RDDT</td><td style="text-align:right;" class="red">−$50</td><td style="text-align:right;" class="red">−1.6%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2026 TRADE LOG -->
+      <div class="section-block" id="p26-trades">
+        <h2>Trade Log — 2026 YTD</h2>
+        <div class="section-rule"></div>
+        <p>All 14 closed trades. <em>% Trade</em> = return on position cost basis. Click headers to sort.</p>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;margin-bottom:14px;">
+          <button onclick="filter2026('all')" id="btn26-all" class="filter-btn active-btn">All (14)</button>
+          <button onclick="filter2026('win')" id="btn26-win" class="filter-btn">Winners (8)</button>
+          <button onclick="filter2026('loss')" id="btn26-loss" class="filter-btn">Losers (6)</button>
+        </div>
+        <div style="border:1px solid var(--border);">
+          <table class="data-table" style="font-size:12px;">
+            <thead style="position:sticky;top:0;background:var(--bg3);z-index:10;">
+              <tr>
+                <th class="sortable-th" onclick="sort2026('date')">Date <span class="sort-arrow" id="s26-date">↕</span></th>
+                <th class="sortable-th" onclick="sort2026('sym')">Symbol <span class="sort-arrow" id="s26-sym">↕</span></th>
+                <th class="sortable-th" onclick="sort2026('side')">Side <span class="sort-arrow" id="s26-side">↕</span></th>
+                <th class="sortable-th" style="text-align:right;" onclick="sort2026('pnl')">P&amp;L (USD) <span class="sort-arrow" id="s26-pnl">↕</span></th>
+                <th class="sortable-th" style="text-align:right;" onclick="sort2026('pct')">% Acct <span class="sort-arrow" id="s26-pct">↕</span></th>
+                <th class="sortable-th" style="text-align:right;" onclick="sort2026('tradePct')">% Trade <span class="sort-arrow" id="s26-tradePct">↕</span></th>
+              </tr>
+            </thead>
+            <tbody id="tradeBody2026"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <footer>
+      <span>Ethan Trades</span>
+      <span>Not financial advice.</span>
+    </footer>
+  </div>
+
+  <!-- ════════════════ 2024 PAGE ════════════════ -->
+  <div id="page-perf2024" class="page">
+    <div class="page-header">
+      <div class="page-tag">Analytics — Coming Soon</div>
+      <h1 class="page-title">2024 <em>Performance</em></h1>
+      <p class="page-desc">Mar–Dec 2024 account statement. In preparation.</p>
+    </div>
+    <div class="content">
+      <div class="coming-soon">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;">[ IN PREPARATION ]</div>
+        <h2 style="font-family:var(--serif);font-size:32px;font-weight:300;color:var(--text-bright);margin-bottom:16px;">2024 Data Coming Soon</h2>
+        <p style="color:var(--text-dim);font-size:13px;line-height:1.8;max-width:480px;">The 2024 account statement (Mar–Dec) is being processed and formatted. Once added, a combined total return page across all years will also be available.</p>
+      </div>
+    </div>
+    <footer>
+      <span>Ethan Trades</span>
+      <span>Not financial advice.</span>
+    </footer>
+  </div>
+
+  <!-- ════════════════ TOTAL RETURN PAGE ════════════════ -->
+  <div id="page-perftotal" class="page">
+    <div class="page-header">
+      <div class="page-tag">Analytics — All Time</div>
+      <h1 class="page-title">Total <em>Return</em></h1>
+      <p class="page-desc">Complete track record from inception. Mar 2024 – Jan 2026. Starting capital: $7,158. 23 months of live trading.</p>
+    </div>
+
+    <nav class="subnav">
+      <a href="#tot-stats" class="subnav-link active"><span class="num">01</span> Key Statistics</a>
+      <div class="subnav-divider"></div>
+      <a href="#tot-curve" class="subnav-link"><span class="num">02</span> Growth Curve</a>
+      <div class="subnav-divider"></div>
+      <a href="#tot-monthly" class="subnav-link"><span class="num">03</span> Monthly Returns</a>
+      <div class="subnav-divider"></div>
+      <a href="#tot-years" class="subnav-link"><span class="num">04</span> Year by Year</a>
+    </nav>
+
+    <div class="content">
+
+      <!-- KEY STATS -->
+      <div class="section-block" id="tot-stats">
+        <h2>Key Statistics — All Time</h2>
+        <div class="section-rule"></div>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Return</div>
+            <div class="stat-value green">+254.1%</div>
+            <div class="stat-sub">$7,158 → $25,348 (Jan 2026)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total P&amp;L</div>
+            <div class="stat-value green">+$18,190</div>
+            <div class="stat-sub">realised + unrealised combined</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Duration</div>
+            <div class="stat-value gold">23 months</div>
+            <div class="stat-sub">Mar 2024 — Jan 2026</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Profitable Months</div>
+            <div class="stat-value green">69.6%</div>
+            <div class="stat-sub">16 of 23 months positive</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Best Month</div>
+            <div class="stat-value green">+39.94%</div>
+            <div class="stat-sub">May 2025 — +$4,592</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Worst Month</div>
+            <div class="stat-value red">−16.90%</div>
+            <div class="stat-sub">Jun 2024 — −$1,650</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Max Drawdown</div>
+            <div class="stat-value red">−20.4%</div>
+            <div class="stat-sub">May → Jul 2024 ($9,764→$7,774)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Avg Monthly Return</div>
+            <div class="stat-value green">+6.0%</div>
+            <div class="stat-sub">mean of all 23 months</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Current NAV</div>
+            <div class="stat-value">$25,348</div>
+            <div class="stat-sub">end Jan 2026</div>
+          </div>
+        </div>
+
+        <!-- commentary block -->
+        <div style="margin-top:28px;padding:22px 26px;background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--accent);">
+          <p style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.05em;line-height:2.0;">
+            <span style="color:var(--accent);">// INCEPTION TO DATE —</span> Account has compounded from $7,158 to $25,348 over 23 months — a 3.54× multiple on starting capital. Two standout months (May 2025 +39.9%, Jan 2026 +38.3%) account for the majority of gains, consistent with a momentum-based approach where sizing into high-conviction setups drives outsized returns. Losing months average −5.5% vs winning months averaging +11.8%, giving a positive asymmetry ratio. The 2024 period was a learning phase with high volatility; 2025 showed greater consistency with only 3 losing months across the year. The 2026 start (+38.3% in January alone) is the strongest single-month performance in the account's history by dollar value.
+          </p>
+        </div>
+      </div>
+
+      <!-- GROWTH CURVE -->
+      <div class="section-block" id="tot-curve">
+        <h2>Account Growth — Mar 2024 to Jan 2026</h2>
+        <div class="section-rule"></div>
+        <p>Month-end portfolio value from inception. Starting capital $7,158.</p>
+        <div style="margin-top:24px;position:relative;">
+          <canvas id="totalGrowthChart" style="width:100%;height:280px;display:block;"></canvas>
+        </div>
+      </div>
+
+      <!-- MONTHLY RETURNS HEATMAP -->
+      <div class="section-block" id="tot-monthly">
+        <h2>Monthly Returns — All Time</h2>
+        <div class="section-rule"></div>
+        <p>Month-by-month P&L and percentage return. Size of bar reflects magnitude of move.</p>
+        <div style="margin-top:24px;">
+          <canvas id="totalMonthlyChart" style="width:100%;height:260px;display:block;"></canvas>
+        </div>
+        <div style="margin-top:28px;">
+          <table class="data-table" style="font-size:12px;">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th style="text-align:right;">End Value</th>
+                <th style="text-align:right;">P&amp;L</th>
+                <th style="text-align:right;">Return %</th>
+                <th>Period</th>
+              </tr>
+            </thead>
+            <tbody id="totalMonthlyBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- YEAR BY YEAR -->
+      <div class="section-block" id="tot-years">
+        <h2>Year by Year Breakdown</h2>
+        <div class="section-rule"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:20px;">
+
+          <div style="padding:24px;background:var(--bg2);border:1px solid var(--border);border-top:2px solid var(--accent);">
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-dim);margin-bottom:16px;">2024 — Mar to Dec</div>
+            <div style="font-size:28px;font-family:var(--serif);color:var(--green);margin-bottom:6px;">+45.9%</div>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);margin-bottom:16px;">$7,158 → $10,446</div>
+            <div style="border-top:1px solid var(--border);padding-top:14px;display:flex;flex-direction:column;gap:7px;">
+              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;">
+                <span style="color:var(--text-dim);">P&L</span>
+                <span class="green">+$3,288</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;">
+                <span style="color:var(--text-dim);">Months active</span>
+                <span>10</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;">
+                <span style="color:var(--text-dim);">Profitable months</span>
+                <span class="green">6 / 10</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;">
+                <span style="color:var(--text-dim);">Best month</span>
+                <span class="green">May +36.5%</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;">
+                <span style="color:var(--text-dim);">Worst month</span>
+                <span class="red">Jun −16.9%</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="padding:24px;background:var(--bg2);border:1px solid var(--border);border-top:2px solid var(--accent);">
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-dim);margin-bottom:16px;">2025 — Full Year</div>
+            <div style="font-size:28px;font-family:var(--serif);color:var(--green);margin-bottom:6px;">+75.5%</div>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);margin-bottom:16px;">$10,446 → $18,334</div>
+            <div style="border-top:1px solid var(--border);padding-top:14px;display:flex;flex-direction:column;gap:7px;">
+              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;">
+                <span style="color:var(--text-dim);">P&L</span>
+                <span class="green">+$7,888</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;">
+                <span style="color:var(--text-dim);">Months active</span>
+                <span>12</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;">
+                <span style="color:var(--text-dim);">Profitable months</span>
+                <span class="green">9 / 12</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;">
+                <span style="color:var(--text-dim);">Best month</span>
+                <span class="green">May +39.9%</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;">
+                <span style="color:var(--text-dim);">Worst month</span>
+                <span class="red">Nov −7.1%</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="padding:24px;background:var(--bg2);border:1px solid var(--border);border-top:2px solid var(--accent);">
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-dim);margin-bottom:16px;">2026 — YTD (Jan)</div>
+            <div style="font-size:28px;font-family:var(--serif);color:var(--green);margin-bottom:6px;">+38.3%</div>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);margin-bottom:16px;">$18,334 → $25,348</div>
+            <div style="border-top:1px solid var(--border);padding-top:14px;display:flex;flex-direction:column;gap:7px;">
+              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;">
+                <span style="color:var(--text-dim);">P&L</span>
+                <span class="green">+$7,014</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;">
+                <span style="color:var(--text-dim);">Months active</span>
+                <span>1</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;">
+                <span style="color:var(--text-dim);">Profitable months</span>
+                <span class="green">1 / 1</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;">
+                <span style="color:var(--text-dim);">Best month</span>
+                <span class="green">Jan +38.3%</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;">
+                <span style="color:var(--text-dim);">Trades (closed)</span>
+                <span>14</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- milestones -->
+        <div style="margin-top:28px;">
+          <h3 style="font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-dim);margin-bottom:18px;">Account Milestones</h3>
+          <div style="display:flex;flex-direction:column;gap:0;">
+            <div style="display:flex;align-items:center;gap:20px;padding:14px 0;border-bottom:1px solid var(--border);">
+              <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);width:70px;">May 2024</div>
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;"></div>
+              <div style="font-family:var(--mono);font-size:11px;color:var(--text-bright);">First $9K — account hits $9,764 (+36.5% in a single month)</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:20px;padding:14px 0;border-bottom:1px solid var(--border);">
+              <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);width:70px;">Nov 2024</div>
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;"></div>
+              <div style="font-family:var(--mono);font-size:11px;color:var(--text-bright);">First $10K — account crosses $10,134 for the first time</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:20px;padding:14px 0;border-bottom:1px solid var(--border);">
+              <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);width:70px;">May 2025</div>
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;"></div>
+              <div style="font-family:var(--mono);font-size:11px;color:var(--text-bright);">First $15K — best single month ever at the time (+$4,592 / +39.9%)</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:20px;padding:14px 0;border-bottom:1px solid var(--border);">
+              <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);width:70px;">Aug 2025</div>
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;"></div>
+              <div style="font-family:var(--mono);font-size:11px;color:var(--text-bright);">First $19K — consistent monthly compounding through summer 2025</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:20px;padding:14px 0;">
+              <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);width:70px;">Jan 2026</div>
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0;"></div>
+              <div style="font-family:var(--mono);font-size:11px;color:var(--text-bright);">First $25K — largest monthly dollar gain in account history (+$7,014)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <footer>
+      <span>Ethan Trades</span>
+      <span>Not financial advice.</span>
+    </footer>
+  </div>
+
+  <!-- ════════════════ MARKET STUDIES ════════════════ -->
+  <div id="page-studies" class="page">
+    <div class="page-header">
+      <div class="page-tag">Research</div>
+      <h1 class="page-title">Market <em>Studies</em></h1>
+      <p class="page-desc">An ongoing study of speculative market cycles, historical bubbles, crowd psychology, and the traders who navigated them.</p>
+    </div>
+
+    <nav class="subnav">
+      <a href="#st-bubbles" class="subnav-link active"><span class="num">01</span> Speculative Bubbles</a>
+      <div class="subnav-divider"></div>
+      <a href="#st-traders" class="subnav-link"><span class="num">02</span> Trader Case Studies</a>
+      <div class="subnav-divider"></div>
+      <a href="#st-database" class="subnav-link"><span class="num">03</span> Database</a>
+    </nav>
+
+    <div class="content">
+      <div class="section-block" id="st-bubbles">
+        <h2>Speculative Bubbles</h2>
+        <div class="section-rule"></div>
+        <p>Markets are rational over long periods and irrational in concentrated bursts. Studying historical speculative manias reveals consistent psychological and structural patterns that repeat across different assets, eras, and geographies.</p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Period</th>
+              <th>Asset / Sector</th>
+              <th>Peak Year</th>
+              <th>Decline from Peak</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1920s</td>
+              <td>US Equities — Pre-1929</td>
+              <td>1929</td>
+              <td class="red">−89%</td>
+              <td class="gold">Case Study</td>
+            </tr>
+            <tr>
+              <td>1999–2000</td>
+              <td>Technology / Dot-com</td>
+              <td>2000</td>
+              <td class="red">−78%</td>
+              <td class="gold">Case Study</td>
+            </tr>
+            <tr>
+              <td>2007</td>
+              <td>Uranium</td>
+              <td>2007</td>
+              <td class="red">−85%</td>
+              <td class="gold">Case Study</td>
+            </tr>
+            <tr>
+              <td>1980</td>
+              <td>Silver Mania</td>
+              <td>1980</td>
+              <td class="red">−93%</td>
+              <td class="gold">Case Study</td>
+            </tr>
+            <tr>
+              <td>2021</td>
+              <td>Meme Stocks / Crypto</td>
+              <td>2021</td>
+              <td class="red">−70%+</td>
+              <td class="gold">In Progress</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-block" id="st-traders">
+        <h2>Trader Case Studies</h2>
+        <div class="section-rule"></div>
+        <p>The most instructive study material in trading is not theory — it is the documented behaviour of exceptional practitioners across different market eras.</p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Trader</th>
+              <th>Era</th>
+              <th>Style</th>
+              <th>Key Contribution</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="gold">Jesse Livermore</td>
+              <td>1890s–1940s</td>
+              <td>Momentum / Speculation</td>
+              <td>Tape reading, patience, position sizing</td>
+            </tr>
+            <tr>
+              <td class="gold">Nicolas Darvas</td>
+              <td>1950s–60s</td>
+              <td>Box breakouts</td>
+              <td>Systematic entry/exit, cutting losses</td>
+            </tr>
+            <tr>
+              <td class="gold">Kristjan Qullamaggie</td>
+              <td>2010s–present</td>
+              <td>Breakout momentum</td>
+              <td>Modern framework, process documentation</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-block" id="st-database">
+        <h2>Database</h2>
+        <div class="section-rule"></div>
+        <p>A structured reference database of historical market leaders, sector rotations, and momentum cycles. Built as a research tool to identify recurring patterns across different market environments.</p>
+        <div style="margin-top:24px; border:1px solid var(--border); background:var(--bg2); padding:32px; display:flex; align-items:center; justify-content:center; height:120px; color:var(--text-dim); font-family:var(--mono); font-size:11px; letter-spacing:0.1em;">
+          [ DATABASE — IN DEVELOPMENT ]
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <span>Ethan Trades</span>
+      <span>Not financial advice.</span>
+    </footer>
+  </div>
+
+  <!-- ════════════════ INVESTMENTS ════════════════ -->
+  <div id="page-investments" class="page">
+    <div class="page-header">
+      <div class="page-tag">Long-Term</div>
+      <h1 class="page-title">Speculative <em>Investments</em></h1>
+      <p class="page-desc">A separate, thesis-driven account focused on long-term speculative themes in emerging technology and resource sectors.</p>
+    </div>
+
+    <nav class="subnav">
+      <a href="#inv-thesis" class="subnav-link active"><span class="num">01</span> Investment Thesis</a>
+      <div class="subnav-divider"></div>
+      <a href="#inv-themes" class="subnav-link"><span class="num">02</span> Sector Themes</a>
+      <div class="subnav-divider"></div>
+      <a href="#inv-allocation" class="subnav-link"><span class="num">03</span> Allocation Logic</a>
+    </nav>
+
+    <div class="content">
+      <div class="section-block" id="inv-thesis">
+        <h2>Investment Thesis</h2>
+        <div class="section-rule"></div>
+        <p>This account operates on a fundamentally different time horizon to the swing trading portfolio. The goal is to identify structural themes early — areas where technology, policy, and capital are converging — and hold through the volatility of early adoption cycles.</p>
+        <p>Positions here are sized as speculative allocations. The expectation is that most will underperform or fail, while a small number will generate outsized returns that drive overall results — consistent with the payoff structure of early-stage thematic investing.</p>
+      </div>
+
+      <div class="section-block" id="inv-themes">
+        <h2>Sector Themes</h2>
+        <div class="section-rule"></div>
+        <p>Current themes under research and consideration for the speculative portfolio.</p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Theme</th>
+              <th>Stage</th>
+              <th>Conviction</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="gold">Space / Satellite Infrastructure</td>
+              <td>Researching</td>
+              <td>High</td>
+              <td>Commercial expansion, government contracts</td>
+            </tr>
+            <tr>
+              <td class="gold">Robotics / Automation</td>
+              <td>Researching</td>
+              <td>High</td>
+              <td>Labour cost inflection, humanoid development</td>
+            </tr>
+            <tr>
+              <td class="gold">Quantum Computing</td>
+              <td>Watching</td>
+              <td>Medium</td>
+              <td>Long lead time, early stage</td>
+            </tr>
+            <tr>
+              <td class="gold">Future Energy</td>
+              <td>Watching</td>
+              <td>Medium</td>
+              <td>Nuclear, uranium cycle, grid storage</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-block" id="inv-allocation">
+        <h2>Allocation Logic</h2>
+        <div class="section-rule"></div>
+        <p>Each theme receives a capped allocation to prevent any single thesis from dominating the portfolio. Within each theme, positions are spread across 2–4 names to manage idiosyncratic risk.</p>
+        <p>Rebalancing is thesis-driven rather than price-driven. A position is added to if the underlying thesis strengthens, and reduced if the thesis is invalidated — not simply because price has moved.</p>
+      </div>
+    </div>
+
+    <footer>
+      <span>Ethan Trades</span>
+      <span>Not financial advice.</span>
+    </footer>
+  </div>
+
+</div><!-- end page-wrapper -->
+
+<script>
+  /* ─── PAGE ROUTING ───────────────────────────── */
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.classList.toggle('active', a.dataset.page === id);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return false;
+  }
+
+  /* ─── SUBNAV HIGHLIGHT ON SCROLL ────────────── */
+  document.addEventListener('scroll', () => {
+    const activePage = document.querySelector('.page.active');
+    if (!activePage) return;
+    const links = activePage.querySelectorAll('.subnav-link');
+    const sections = [];
+    links.forEach(l => {
+      const id = l.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if (el) sections.push({ el, l });
+    });
+    let current = null;
+    sections.forEach(({ el, l }) => {
+      if (el.getBoundingClientRect().top < 160) current = l;
+    });
+    links.forEach(l => l.classList.remove('active'));
+    if (current) current.classList.add('active');
+  });
+
+  /* ─── TICKER — LIVE POSITIONS ───────────────── */
+  const POSITIONS = [
+    { sym: 'ASML',  label: 'ASML'  },
+    { sym: 'WDC',   label: 'WDC'   },
+    { sym: 'TER',   label: 'TER'   },
+    { sym: 'Q',     label: 'Q'     },
+    { sym: 'SNDK',  label: 'SNDK'  },
+    { sym: 'UCTT',  label: 'UCTT'  },
+    { sym: 'SPY',   label: 'SPY'   },
+  ];
+
+  // Fetches live quotes via corsproxy.io — works locally AND on GitHub Pages
+  const CORS  = 'https://corsproxy.io/?';
+  const YAHOO = 'https://query1.finance.yahoo.com/v8/finance/chart/';
+
+  async function fetchQuote(sym) {
+    const urls = [
+      CORS + encodeURIComponent(YAHOO + sym + '?interval=1d&range=2d'),
+      'https://query2.finance.yahoo.com/v8/finance/chart/' + sym + '?interval=1d&range=2d',
+    ];
+    for (const url of urls) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) continue;
+        const data = await res.json();
+        const result = data?.chart?.result?.[0];
+        if (!result) continue;
+        const meta  = result.meta;
+        const price = meta.regularMarketPrice;
+        const prev  = meta.chartPreviousClose ?? meta.previousClose ?? meta.regularMarketPreviousClose;
+        if (!price || !prev) continue;
+        const change    = price - prev;
+        const changePct = (change / prev) * 100;
+        return {
+          sym,
+          price:     price.toFixed(2),
+          changePct: (changePct >= 0 ? '+' : '') + changePct.toFixed(2) + '%',
+          up:        change >= 0
+        };
+      } catch(e) { continue; }
+    }
+    return { sym, price: '—', changePct: '—', up: null };
+  }
+
+  function buildTicker(quotes) {
+    const t = document.getElementById('ticker');
+    const items = [...quotes, ...quotes]; // duplicate for seamless loop
+    t.innerHTML = items.map(q => {
+      const cls = q.up === true ? 'up' : q.up === false ? 'dn' : '';
+      return `<span class="ticker-item">
+        <span class="sym">${q.sym}</span>
+        <span style="color:var(--text-dim); font-size:9px; margin-left:2px;">$${q.price}</span>
+        <span class="${cls}">${q.changePct}</span>
+      </span>`;
+    }).join('');
+
+    // Adjust animation speed based on number of items
+    const speed = items.length * 3;
+    t.style.animationDuration = speed + 's';
+  }
+
+  async function initTicker() {
+    // Show loading state
+    const t = document.getElementById('ticker');
+    t.innerHTML = `<span class="ticker-item"><span class="sym" style="color:var(--text-dim)">Loading positions...</span></span>`.repeat(3);
+
+    const quotes = await Promise.all(POSITIONS.map(p => fetchQuote(p.sym)));
+    buildTicker(quotes);
+
+    // Refresh every 60 seconds
+    setInterval(async () => {
+      const fresh = await Promise.all(POSITIONS.map(p => fetchQuote(p.sym)));
+      buildTicker(fresh);
+    }, 60000);
+  }
+
+  initTicker();
+
+  /* ─── HERO CHART ─────────────────────────────── */
+  const canvas = document.getElementById('heroChart');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    canvas.width = canvas.offsetWidth * window.devicePixelRatio;
+    canvas.height = 120 * window.devicePixelRatio;
+    canvas.style.height = '120px';
+    ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+
+    // Illustrative equity curve
+    const pts = [100,108,105,112,110,118,115,125,122,132,128,138,135,148,155,150,160,168,165,178,185,192,200,210,218,215,228,240,252,268,286];
+    const w = canvas.offsetWidth;
+    const h = 120;
+    const min = Math.min(...pts), max = Math.max(...pts);
+    const range = max - min;
+
+    const x = i => (i / (pts.length - 1)) * w;
+    const y = v => h - ((v - min) / range) * (h - 16) - 8;
+
+    // Gradient fill
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, 'rgba(201,168,76,0.18)');
+    grad.addColorStop(1, 'rgba(201,168,76,0)');
+
+    ctx.beginPath();
+    ctx.moveTo(x(0), y(pts[0]));
+    pts.forEach((v, i) => { if (i) ctx.lineTo(x(i), y(v)); });
+    ctx.lineTo(x(pts.length-1), h);
+    ctx.lineTo(x(0), h);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // Line
+    ctx.beginPath();
+    ctx.moveTo(x(0), y(pts[0]));
+    pts.forEach((v, i) => { if (i) ctx.lineTo(x(i), y(v)); });
+    ctx.strokeStyle = '#c9a84c';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+</script>
+</body>
+</html>
